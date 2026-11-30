@@ -1,3 +1,5 @@
+import json
+import os
 from unittest import mock
 
 import numpy as np
@@ -303,19 +305,58 @@ def test_taiwan_stock_kbar_default_unchanged(data_loader):
         start_date="2026-11-27",
         timeout=None,
         use_async=False,
+        extra_params=None,
     )
     assert result is raw
 
 
-@pytest.mark.parametrize("period", ["15min", 15, "15m"])
-def test_taiwan_stock_kbar_period(data_loader, period):
-    raw = make_stock_kbar()
-    with mock.patch.object(data_loader, "get_data", return_value=raw):
+@pytest.mark.parametrize(
+    "period, api_period",
+    [
+        ("15min", "15min"),
+        (15, "15min"),
+        ("15m", "15min"),
+        ("5min", "5min"),
+        (10, "10min"),
+        ("30T", "30min"),
+        ("1h", "60min"),
+    ],
+)
+def test_taiwan_stock_kbar_period_sent_to_api(data_loader, period, api_period):
+    # API 支援的週期: 把 period 傳給 API, 回傳 API 合成的結果, 不在本機重算
+    api_result = resample_kbar(make_stock_kbar(), api_period)
+    with mock.patch.object(
+        data_loader, "get_data", return_value=api_result
+    ) as get_data:
         result = data_loader.taiwan_stock_kbar(
             stock_id="2330", date="2026-11-27", period=period
         )
-    pd.testing.assert_frame_equal(result, resample_kbar(raw, "15min"))
-    assert len(result) == 19
+    get_data.assert_called_once_with(
+        dataset="TaiwanStockKBar",
+        data_id="2330",
+        data_id_list=None,
+        start_date="2026-11-27",
+        timeout=None,
+        use_async=False,
+        extra_params={"period": api_period},
+    )
+    assert result is api_result
+
+
+@pytest.mark.parametrize("period", [45, "2h", "7min"])
+def test_taiwan_stock_kbar_period_not_in_api_resampled_locally(
+    data_loader, period
+):
+    # API 不支援的週期: 抓 1 分 K (不帶 period) 後在本機合成
+    raw = make_stock_kbar()
+    with mock.patch.object(
+        data_loader, "get_data", return_value=raw
+    ) as get_data:
+        result = data_loader.taiwan_stock_kbar(
+            stock_id="2330", date="2026-11-27", period=period
+        )
+    assert get_data.call_args.kwargs["extra_params"] is None
+    pd.testing.assert_frame_equal(result, resample_kbar(raw, period))
 
 
 def test_taiwan_stock_kbar_object_period(data_loader):
@@ -378,14 +419,26 @@ def test_taiwan_futures_kbar_period(data_loader):
             "volume": [10, 20, 30],
         }
     )
-    with mock.patch.object(data_loader, "get_data", return_value=raw):
+    with mock.patch.object(
+        data_loader, "get_data", return_value=raw
+    ) as get_data:
         default = data_loader.taiwan_futures_kbar(
             futures_id="TX", date="2026-11-27"
         )
-        result = data_loader.taiwan_futures_kbar(
+        assert get_data.call_args.kwargs["extra_params"] is None
+        api_result = data_loader.taiwan_futures_kbar(
             futures_id="TX", date="2026-11-27", period="15min"
         )
+        assert get_data.call_args.kwargs["extra_params"] == {"period": "15min"}
+        local = data_loader.taiwan_futures_kbar(
+            futures_id="TX", date="2026-11-27", period=45
+        )
+        assert get_data.call_args.kwargs["extra_params"] is None
     assert default is raw
+    # API 支援的週期直接回傳 API 結果
+    assert api_result is raw
+    result = resample_kbar(raw, "15min")
+    pd.testing.assert_frame_equal(local, resample_kbar(raw, 45))
     assert result.to_dict("records") == [
         {
             "date": "2026-11-27",
@@ -407,4 +460,35 @@ def test_taiwan_futures_kbar_period(data_loader):
     with pytest.raises(ValueError):
         data_loader.taiwan_futures_kbar(
             futures_id="TX", date="2026-11-27", period=0
+        )
+
+
+# 與 API 端共用的案例: 同一組輸入 / 期望輸出, 兩邊合成結果逐列相等
+with open(
+    os.path.join(os.path.dirname(__file__), "kbar_resample_cases.json"),
+    encoding="utf-8",
+) as f:
+    SHARED_CASES = json.load(f)
+
+
+@pytest.mark.parametrize(
+    "case", SHARED_CASES, ids=[case["name"] for case in SHARED_CASES]
+)
+def test_resample_shared_cases(case):
+    df = pd.DataFrame(case["rows"])
+    expected = pd.DataFrame(case["expected"])[list(df.columns)].astype(
+        df.dtypes.to_dict()
+    )
+    result = resample_kbar(df, case["period"])
+    pd.testing.assert_frame_equal(result, expected)
+    assert result["volume"].sum() == df["volume"].sum()
+
+
+@pytest.mark.parametrize("period", ["5min", "15min", "60min"])
+def test_resample_shuffled_input_same_result(period):
+    for case in SHARED_CASES:
+        df = pd.DataFrame(case["rows"])
+        shuffled = df.sample(frac=1, random_state=1).reset_index(drop=True)
+        pd.testing.assert_frame_equal(
+            resample_kbar(shuffled, period), resample_kbar(df, period)
         )

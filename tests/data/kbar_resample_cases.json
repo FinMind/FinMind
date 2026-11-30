@@ -1,0 +1,1738 @@
+[
+ {
+  "name": "listed_60min_close_auction_and_after_hours",
+  "period": "60min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "minute": "09:00:00",
+    "stock_id": "2330",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "09:59:00",
+    "stock_id": "2330",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "10:00:00",
+    "stock_id": "2330",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:29:00",
+    "stock_id": "2330",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:30:00",
+    "stock_id": "2330",
+    "open": 104.0,
+    "high": 105.0,
+    "low": 103.0,
+    "close": 104.5,
+    "volume": 5
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:30:00",
+    "stock_id": "2330",
+    "open": 105.0,
+    "high": 106.0,
+    "low": 104.0,
+    "close": 105.5,
+    "volume": 6
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 102.0,
+    "low": 99.0,
+    "close": 101.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "10:00:00",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "13:00:00",
+    "open": 103.0,
+    "high": 105.0,
+    "low": 102.0,
+    "close": 104.5,
+    "volume": 9
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "14:30:00",
+    "open": 105.0,
+    "high": 106.0,
+    "low": 104.0,
+    "close": 105.5,
+    "volume": 6
+   }
+  ]
+ },
+ {
+  "name": "listed_15min_close_auction",
+  "period": "15min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "minute": "09:00:00",
+    "stock_id": "2330",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "09:14:00",
+    "stock_id": "2330",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "09:15:00",
+    "stock_id": "2330",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:14:00",
+    "stock_id": "2330",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:24:00",
+    "stock_id": "2330",
+    "open": 104.0,
+    "high": 105.0,
+    "low": 103.0,
+    "close": 104.5,
+    "volume": 5
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:30:00",
+    "stock_id": "2330",
+    "open": 105.0,
+    "high": 106.0,
+    "low": 104.0,
+    "close": 105.5,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:30:00",
+    "stock_id": "2330",
+    "open": 106.0,
+    "high": 107.0,
+    "low": 105.0,
+    "close": 106.5,
+    "volume": 7
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 102.0,
+    "low": 99.0,
+    "close": 101.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "09:15:00",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "13:00:00",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "13:15:00",
+    "open": 104.0,
+    "high": 106.0,
+    "low": 103.0,
+    "close": 105.5,
+    "volume": 11
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "14:30:00",
+    "open": 106.0,
+    "high": 107.0,
+    "low": 105.0,
+    "close": 106.5,
+    "volume": 7
+   }
+  ]
+ },
+ {
+  "name": "emerging_60min_afternoon_continuous",
+  "period": "60min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "minute": "09:00:00",
+    "stock_id": "3595",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "12:59:00",
+    "stock_id": "3595",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:30:00",
+    "stock_id": "3595",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:45:00",
+    "stock_id": "3595",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:30:00",
+    "stock_id": "3595",
+    "open": 104.0,
+    "high": 105.0,
+    "low": 103.0,
+    "close": 104.5,
+    "volume": 5
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:59:00",
+    "stock_id": "3595",
+    "open": 105.0,
+    "high": 106.0,
+    "low": 104.0,
+    "close": 105.5,
+    "volume": 6
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "12:00:00",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "13:00:00",
+    "open": 102.0,
+    "high": 104.0,
+    "low": 101.0,
+    "close": 103.5,
+    "volume": 7
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "14:00:00",
+    "open": 104.0,
+    "high": 106.0,
+    "low": 103.0,
+    "close": 105.5,
+    "volume": 11
+   }
+  ]
+ },
+ {
+  "name": "emerging_30min_afternoon_continuous",
+  "period": "30min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "minute": "09:01:00",
+    "stock_id": "3595",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:29:00",
+    "stock_id": "3595",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:30:00",
+    "stock_id": "3595",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:31:00",
+    "stock_id": "3595",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:29:00",
+    "stock_id": "3595",
+    "open": 104.0,
+    "high": 105.0,
+    "low": 103.0,
+    "close": 104.5,
+    "volume": 5
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:30:00",
+    "stock_id": "3595",
+    "open": 105.0,
+    "high": 106.0,
+    "low": 104.0,
+    "close": 105.5,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:59:00",
+    "stock_id": "3595",
+    "open": 106.0,
+    "high": 107.0,
+    "low": 105.0,
+    "close": 106.5,
+    "volume": 7
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "13:00:00",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "13:30:00",
+    "open": 102.0,
+    "high": 104.0,
+    "low": 101.0,
+    "close": 103.5,
+    "volume": 7
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "14:00:00",
+    "open": 104.0,
+    "high": 105.0,
+    "low": 103.0,
+    "close": 104.5,
+    "volume": 5
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "3595",
+    "minute": "14:30:00",
+    "open": 105.0,
+    "high": 107.0,
+    "low": 104.0,
+    "close": 106.5,
+    "volume": 13
+   }
+  ]
+ },
+ {
+  "name": "emerging_without_afternoon_trade_uses_listed_rule",
+  "period": "15min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "minute": "10:54:00",
+    "stock_id": "1260",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:14:00",
+    "stock_id": "1260",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:30:00",
+    "stock_id": "1260",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "14:30:00",
+    "stock_id": "1260",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 4
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "stock_id": "1260",
+    "minute": "10:45:00",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "1260",
+    "minute": "13:00:00",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "1260",
+    "minute": "13:15:00",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "1260",
+    "minute": "14:30:00",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 4
+   }
+  ]
+ },
+ {
+  "name": "taiex_5min_zero_volume",
+  "period": "5min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "minute": "09:00:00",
+    "stock_id": "TAIEX",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 0
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "09:04:00",
+    "stock_id": "TAIEX",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 0
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "09:05:00",
+    "stock_id": "TAIEX",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 0
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:29:00",
+    "stock_id": "TAIEX",
+    "open": 103.0,
+    "high": 104.0,
+    "low": 102.0,
+    "close": 103.5,
+    "volume": 0
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:30:00",
+    "stock_id": "TAIEX",
+    "open": 104.0,
+    "high": 105.0,
+    "low": 103.0,
+    "close": 104.5,
+    "volume": 0
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "stock_id": "TAIEX",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 102.0,
+    "low": 99.0,
+    "close": 101.5,
+    "volume": 0
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "TAIEX",
+    "minute": "09:05:00",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 0
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "TAIEX",
+    "minute": "13:25:00",
+    "open": 103.0,
+    "high": 105.0,
+    "low": 102.0,
+    "close": 104.5,
+    "volume": 0
+   }
+  ]
+ },
+ {
+  "name": "multi_stock_multi_day_10min",
+  "period": "10min",
+  "rows": [
+   {
+    "date": "2026-11-26",
+    "minute": "09:00:00",
+    "stock_id": "2330",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-26",
+    "minute": "09:09:00",
+    "stock_id": "2330",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-26",
+    "minute": "09:10:00",
+    "stock_id": "2330",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-26",
+    "minute": "09:05:00",
+    "stock_id": "2317",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-26",
+    "minute": "09:15:00",
+    "stock_id": "2317",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "09:03:00",
+    "stock_id": "2330",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "minute": "13:30:00",
+    "stock_id": "2330",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-26",
+    "stock_id": "2317",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-26",
+    "stock_id": "2317",
+    "minute": "09:10:00",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-26",
+    "stock_id": "2330",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 102.0,
+    "low": 99.0,
+    "close": 101.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-26",
+    "stock_id": "2330",
+    "minute": "09:10:00",
+    "open": 102.0,
+    "high": 103.0,
+    "low": 101.0,
+    "close": 102.5,
+    "volume": 3
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "09:00:00",
+    "open": 100.0,
+    "high": 101.0,
+    "low": 99.0,
+    "close": 100.5,
+    "volume": 1
+   },
+   {
+    "date": "2026-11-27",
+    "stock_id": "2330",
+    "minute": "13:20:00",
+    "open": 101.0,
+    "high": 102.0,
+    "low": 100.0,
+    "close": 101.5,
+    "volume": 2
+   }
+  ]
+ },
+ {
+  "name": "futures_15min_close_minutes",
+  "period": "15min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "00:00:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "04:59:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "05:00:00",
+    "open": 20002.0,
+    "high": 20004.0,
+    "low": 20000.0,
+    "close": 20003.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "08:45:00",
+    "open": 20003.0,
+    "high": 20005.0,
+    "low": 20001.0,
+    "close": 20004.0,
+    "volume": 8
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "08:59:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "13:44:00",
+    "open": 20005.0,
+    "high": 20007.0,
+    "low": 20003.0,
+    "close": 20006.0,
+    "volume": 12
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "13:45:00",
+    "open": 20006.0,
+    "high": 20008.0,
+    "low": 20004.0,
+    "close": 20007.0,
+    "volume": 14
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "15:00:00",
+    "open": 20007.0,
+    "high": 20009.0,
+    "low": 20005.0,
+    "close": 20008.0,
+    "volume": 16
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "15:14:00",
+    "open": 20008.0,
+    "high": 20010.0,
+    "low": 20006.0,
+    "close": 20009.0,
+    "volume": 18
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "23:59:00",
+    "open": 20009.0,
+    "high": 20011.0,
+    "low": 20007.0,
+    "close": 20010.0,
+    "volume": 20
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "00:00:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "04:45:00",
+    "open": 20001.0,
+    "high": 20004.0,
+    "low": 19999.0,
+    "close": 20003.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "08:45:00",
+    "open": 20003.0,
+    "high": 20006.0,
+    "low": 20001.0,
+    "close": 20005.0,
+    "volume": 18
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "13:30:00",
+    "open": 20005.0,
+    "high": 20008.0,
+    "low": 20003.0,
+    "close": 20007.0,
+    "volume": 26
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "15:00:00",
+    "open": 20007.0,
+    "high": 20010.0,
+    "low": 20005.0,
+    "close": 20009.0,
+    "volume": 34
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "23:45:00",
+    "open": 20009.0,
+    "high": 20011.0,
+    "low": 20007.0,
+    "close": 20010.0,
+    "volume": 20
+   }
+  ]
+ },
+ {
+  "name": "futures_60min_sessions",
+  "period": "60min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "00:10:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "04:58:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "08:45:00",
+    "open": 20002.0,
+    "high": 20004.0,
+    "low": 20000.0,
+    "close": 20003.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "09:44:00",
+    "open": 20003.0,
+    "high": 20005.0,
+    "low": 20001.0,
+    "close": 20004.0,
+    "volume": 8
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "09:45:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "12:45:00",
+    "open": 20005.0,
+    "high": 20007.0,
+    "low": 20003.0,
+    "close": 20006.0,
+    "volume": 12
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "13:44:00",
+    "open": 20006.0,
+    "high": 20008.0,
+    "low": 20004.0,
+    "close": 20007.0,
+    "volume": 14
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "15:00:00",
+    "open": 20007.0,
+    "high": 20009.0,
+    "low": 20005.0,
+    "close": 20008.0,
+    "volume": 16
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "15:59:00",
+    "open": 20008.0,
+    "high": 20010.0,
+    "low": 20006.0,
+    "close": 20009.0,
+    "volume": 18
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "16:15:00",
+    "open": 20009.0,
+    "high": 20011.0,
+    "low": 20007.0,
+    "close": 20010.0,
+    "volume": 20
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "23:30:00",
+    "open": 20010.0,
+    "high": 20012.0,
+    "low": 20008.0,
+    "close": 20011.0,
+    "volume": 22
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "00:00:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "04:00:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "08:45:00",
+    "open": 20002.0,
+    "high": 20005.0,
+    "low": 20000.0,
+    "close": 20004.0,
+    "volume": 14
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "09:45:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "12:45:00",
+    "open": 20005.0,
+    "high": 20008.0,
+    "low": 20003.0,
+    "close": 20007.0,
+    "volume": 26
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "15:00:00",
+    "open": 20007.0,
+    "high": 20010.0,
+    "low": 20005.0,
+    "close": 20009.0,
+    "volume": 34
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "16:00:00",
+    "open": 20009.0,
+    "high": 20011.0,
+    "low": 20007.0,
+    "close": 20010.0,
+    "volume": 20
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "23:00:00",
+    "open": 20010.0,
+    "high": 20012.0,
+    "low": 20008.0,
+    "close": 20011.0,
+    "volume": 22
+   }
+  ]
+ },
+ {
+  "name": "futures_60min_long_day_session",
+  "period": "60min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "08:47:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "13:45:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "14:26:00",
+    "open": 20002.0,
+    "high": 20004.0,
+    "low": 20000.0,
+    "close": 20003.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "14:50:00",
+    "open": 20003.0,
+    "high": 20005.0,
+    "low": 20001.0,
+    "close": 20004.0,
+    "volume": 8
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "15:10:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "16:11:00",
+    "open": 20005.0,
+    "high": 20007.0,
+    "low": 20003.0,
+    "close": 20006.0,
+    "volume": 12
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "17:25:00",
+    "open": 20006.0,
+    "high": 20008.0,
+    "low": 20004.0,
+    "close": 20007.0,
+    "volume": 14
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "23:18:00",
+    "open": 20007.0,
+    "high": 20009.0,
+    "low": 20005.0,
+    "close": 20008.0,
+    "volume": 16
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "08:45:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "13:45:00",
+    "open": 20001.0,
+    "high": 20004.0,
+    "low": 19999.0,
+    "close": 20003.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "14:45:00",
+    "open": 20003.0,
+    "high": 20005.0,
+    "low": 20001.0,
+    "close": 20004.0,
+    "volume": 8
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "15:00:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "16:00:00",
+    "open": 20005.0,
+    "high": 20007.0,
+    "low": 20003.0,
+    "close": 20006.0,
+    "volume": 12
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "17:00:00",
+    "open": 20006.0,
+    "high": 20008.0,
+    "low": 20004.0,
+    "close": 20007.0,
+    "volume": 14
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TGF",
+    "contract_date": "202612",
+    "minute": "23:00:00",
+    "open": 20007.0,
+    "high": 20009.0,
+    "low": 20005.0,
+    "close": 20008.0,
+    "volume": 16
+   }
+  ]
+ },
+ {
+  "name": "futures_10min_long_day_session",
+  "period": "10min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "13:41:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "13:45:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "13:47:00",
+    "open": 20002.0,
+    "high": 20004.0,
+    "low": 20000.0,
+    "close": 20003.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "14:55:00",
+    "open": 20003.0,
+    "high": 20005.0,
+    "low": 20001.0,
+    "close": 20004.0,
+    "volume": 8
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "15:01:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "16:15:00",
+    "open": 20005.0,
+    "high": 20007.0,
+    "low": 20003.0,
+    "close": 20006.0,
+    "volume": 12
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "13:35:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "13:45:00",
+    "open": 20001.0,
+    "high": 20004.0,
+    "low": 19999.0,
+    "close": 20003.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "14:55:00",
+    "open": 20003.0,
+    "high": 20005.0,
+    "low": 20001.0,
+    "close": 20004.0,
+    "volume": 8
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "15:00:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "XJF",
+    "contract_date": "202612",
+    "minute": "16:10:00",
+    "open": 20005.0,
+    "high": 20007.0,
+    "low": 20003.0,
+    "close": 20006.0,
+    "volume": 12
+   }
+  ]
+ },
+ {
+  "name": "futures_30min_contracts_not_mixed",
+  "period": "30min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "08:45:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "09:14:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "09:15:00",
+    "open": 20002.0,
+    "high": 20004.0,
+    "low": 20000.0,
+    "close": 20003.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612/202701",
+    "minute": "08:50:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612/202701",
+    "minute": "09:20:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202701",
+    "minute": "13:45:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202701",
+    "minute": "15:29:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "08:45:00",
+    "open": 20000.0,
+    "high": 20003.0,
+    "low": 19998.0,
+    "close": 20002.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612",
+    "minute": "09:15:00",
+    "open": 20002.0,
+    "high": 20004.0,
+    "low": 20000.0,
+    "close": 20003.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612/202701",
+    "minute": "08:45:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202612/202701",
+    "minute": "09:15:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202701",
+    "minute": "13:15:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "TX",
+    "contract_date": "202701",
+    "minute": "15:00:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   }
+  ]
+ },
+ {
+  "name": "futures_5min_stock_futures_night_1725",
+  "period": "5min",
+  "rows": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "13:44:00",
+    "open": 20000.0,
+    "high": 20002.0,
+    "low": 19998.0,
+    "close": 20001.0,
+    "volume": 2
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "13:45:00",
+    "open": 20001.0,
+    "high": 20003.0,
+    "low": 19999.0,
+    "close": 20002.0,
+    "volume": 4
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "17:25:00",
+    "open": 20002.0,
+    "high": 20004.0,
+    "low": 20000.0,
+    "close": 20003.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "17:29:00",
+    "open": 20003.0,
+    "high": 20005.0,
+    "low": 20001.0,
+    "close": 20004.0,
+    "volume": 8
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "17:30:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   }
+  ],
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "13:40:00",
+    "open": 20000.0,
+    "high": 20003.0,
+    "low": 19998.0,
+    "close": 20002.0,
+    "volume": 6
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "17:25:00",
+    "open": 20002.0,
+    "high": 20005.0,
+    "low": 20000.0,
+    "close": 20004.0,
+    "volume": 14
+   },
+   {
+    "date": "2026-11-27",
+    "futures_id": "CDF",
+    "contract_date": "202612",
+    "minute": "17:30:00",
+    "open": 20004.0,
+    "high": 20006.0,
+    "low": 20002.0,
+    "close": 20005.0,
+    "volume": 10
+   }
+  ]
+ }
+]

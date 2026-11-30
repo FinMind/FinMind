@@ -151,9 +151,11 @@ class FinMindApi:
         timeout: int = 60,
         use_async: bool = False,
         max_retry_times: int = 30,
+        extra_params: typing.Optional[typing.Dict[str, str]] = None,
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
+        :param extra_params: 額外送給 API 的參數 (e.g. {"period": "15min"})
         :return:
         """
         # 只要傳入 id 列表就走非同步批次下載，不再依賴 use_async 旗標。
@@ -173,6 +175,7 @@ class FinMindApi:
                 start_date=start_date,
                 end_date=end_date,
                 max_retry_times=max_retry_times,
+                extra_params=extra_params,
             )
         else:
             logger.info(f"download {dataset}, data_id: {data_id}")
@@ -187,6 +190,8 @@ class FinMindApi:
                 password=self.__password,
                 device=self.__device,
             )
+            if extra_params:
+                params.update(extra_params)
             params = self._compatible_api_version(params)
             params = self._compatible_endpoints_param(params)
             url = self._dispatcher_url(dataset)
@@ -207,9 +212,11 @@ class FinMindApi:
         end_date: str = "",
         timeout: int = 60,
         max_retry_times: int = 10,
+        extra_params: typing.Optional[typing.Dict[str, str]] = None,
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
+        :param extra_params: 額外送給 API 的參數 (e.g. {"period": "15min"})
         :return:
         """
         logger.info(f"download {dataset}, data_id: {data_id_list}")
@@ -224,6 +231,7 @@ class FinMindApi:
                         user_id=self.__user_id,
                         password=self.__password,
                         device=self.__device,
+                        **(extra_params or {}),
                     )
                 )
             )

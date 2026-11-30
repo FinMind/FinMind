@@ -4,7 +4,20 @@ import pandas as pd
 
 from FinMind.data.finmind_api import FinMindApi
 from FinMind.schema.data import Dataset
-from FinMind.utility.kbar import parse_kbar_period, resample_kbar
+from FinMind.utility.kbar import (
+    kbar_api_period,
+    parse_kbar_period,
+    resample_kbar,
+)
+
+
+def _kbar_extra_params(
+    api_period: typing.Optional[str],
+) -> typing.Optional[typing.Dict[str, str]]:
+    # 1 分 K 不帶 period, 與舊版送出的 request 完全相同
+    if api_period is None or api_period == "1min":
+        return None
+    return {"period": api_period}
 
 
 class DataLoader(FinMindApi):
@@ -1388,10 +1401,12 @@ class DataLoader(FinMindApi):
         :param use_object (bool): 是否透過 signed URL 下載整日 parquet 資料物件,
             設為 True 時忽略 futures_id 參數, default False
         :param period (int | str): K 線週期, default "1min" (原始 1 分 K)。
-            可帶 "5min", "15min", "30min", "60min", "1h" 或分鐘數 (e.g. 15),
-            非 1 分鐘時於本機由 1 分 K 重取樣; minute 為 K 棒起始時間,
-            一般盤從 08:45、盤後盤從 15:00 對齊, 規則詳見
-            FinMind.utility.kbar.resample_kbar
+            可帶 "5min", "10min", "15min", "30min", "60min", "1h"
+            或分鐘數 (e.g. 15)。5 / 10 / 15 / 30 / 60 分由 API 直接回傳合成
+            結果; 其他分鐘數 (e.g. 45) 與 use_object=True 時於本機由 1 分 K
+            重取樣, 兩者規則相同。minute 為 K 棒起始時間, 一般盤從 08:45、
+            盤後盤從 15:00 對齊, 13:45 / 05:00 收盤那一分鐘併入最後一根,
+            規則詳見 FinMind.utility.kbar.resample_kbar
 
         :return: 期貨分K TaiwanFuturesKBar
         :rtype pd.DataFrame
@@ -1405,25 +1420,29 @@ class DataLoader(FinMindApi):
         :rtype column close (float): 收盤價
         :rtype column volume (int): 成交量
         """
-        parse_kbar_period(period)
+        minutes = parse_kbar_period(period)
         if use_object:
             futures_kbar = self.get_object(
                 dataset=Dataset.TaiwanFuturesKBar,
                 date=date,
                 timeout=timeout,
             )
-            return resample_kbar(futures_kbar, period)
+            return resample_kbar(futures_kbar, minutes)
         self._require_data_id(
             Dataset.TaiwanFuturesKBar, "futures_id", futures_id
         )
+        api_period = kbar_api_period(minutes)
         futures_kbar = self.get_data(
             dataset=Dataset.TaiwanFuturesKBar,
             data_id=futures_id,
             start_date=date,
             end_date=date,
             timeout=timeout,
+            extra_params=_kbar_extra_params(api_period),
         )
-        return resample_kbar(futures_kbar, period)
+        if api_period:
+            return futures_kbar
+        return resample_kbar(futures_kbar, minutes)
 
     def taiwan_option_daily(
         self,
@@ -2308,11 +2327,13 @@ class DataLoader(FinMindApi):
         :param use_object (bool): 是否透過 signed URL 下載整日 parquet 資料物件,
             設為 True 時忽略 stock_id, stock_id_list, use_async 參數, default False
         :param period (int | str): K 線週期, default "1min" (原始 1 分 K)。
-            可帶 "5min", "15min", "30min", "60min", "1h" 或分鐘數 (e.g. 15),
-            非 1 分鐘時於本機由 1 分 K 重取樣; minute 為 K 棒起始時間,
-            每天從 09:00 對齊、不跨日, 13:30 收盤那筆併入最後一根
-            (e.g. 60 分 K 為 09:00 ~ 13:00 五根), 規則詳見
-            FinMind.utility.kbar.resample_kbar
+            可帶 "5min", "10min", "15min", "30min", "60min", "1h"
+            或分鐘數 (e.g. 15)。5 / 10 / 15 / 30 / 60 分由 API 直接回傳合成
+            結果; 其他分鐘數 (e.g. 45) 與 use_object=True 時於本機由 1 分 K
+            重取樣, 兩者規則相同。minute 為 K 棒起始時間, 每天從 09:00
+            對齊、不跨日, 13:30 收盤那筆併入最後一根 (e.g. 60 分 K 為
+            09:00 ~ 13:00 五根), 14:30 盤後定價維持獨立一根; 興櫃午後
+            連續議價延伸到 15:00, 規則詳見 FinMind.utility.kbar.resample_kbar
 
         :return: 台股分 K 資料表 TaiwanStockKBar
         :rtype pd.DataFrame
@@ -2325,17 +2346,18 @@ class DataLoader(FinMindApi):
         :rtype column close (float): 收盤價
         :rtype column volume (int): 成交量
         """
-        parse_kbar_period(period)
+        minutes = parse_kbar_period(period)
         if use_object:
             taiwan_stock_bar = self.get_object(
                 dataset=Dataset.TaiwanStockKBar,
                 date=date,
                 timeout=timeout,
             )
-            return resample_kbar(taiwan_stock_bar, period)
+            return resample_kbar(taiwan_stock_bar, minutes)
         self._require_data_id(
             Dataset.TaiwanStockKBar, "stock_id", stock_id, stock_id_list
         )
+        api_period = kbar_api_period(minutes)
         taiwan_stock_bar = self.get_data(
             dataset=Dataset.TaiwanStockKBar,
             data_id=stock_id,
@@ -2343,8 +2365,11 @@ class DataLoader(FinMindApi):
             start_date=date,
             timeout=timeout,
             use_async=use_async,
+            extra_params=_kbar_extra_params(api_period),
         )
-        return resample_kbar(taiwan_stock_bar, period)
+        if api_period:
+            return taiwan_stock_bar
+        return resample_kbar(taiwan_stock_bar, minutes)
 
     def taiwan_stock_delisting(
         self,
