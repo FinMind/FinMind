@@ -5,7 +5,7 @@ Complete dataset list with column details, tier requirements, and parameter spec
 ## Table of Contents
 
 - [Taiwan Market - Technical (21 datasets)](#taiwan-market---technical)
-- [Taiwan Market - Chip / Institutional (23 datasets)](#taiwan-market---chip--institutional)
+- [Taiwan Market - Chip / Institutional (24 datasets)](#taiwan-market---chip--institutional)
 - [Taiwan Market - Fundamental (13 datasets)](#taiwan-market---fundamental)
 - [Taiwan Market - Derivative (18 datasets)](#taiwan-market---derivative)
 - [Taiwan Market - Real-Time (4 datasets, Sponsor)](#taiwan-market---real-time)
@@ -81,6 +81,7 @@ For point-in-time research or backtests, do not join these datasets to market da
 |---------|------------|------|-------------|
 | TaiwanStockMarginPurchaseShortSale | 融資融劵 | Free(w/ data_id) | date, stock_id, MarginPurchaseBuy/Sell/TodayBalance, ShortSaleBuy/Sell/TodayBalance |
 | TaiwanStockTotalMarginPurchaseShortSale | 整體市場融資融劵 | Free | TodayBalance, YesBalance, buy, date, name, Return, sell |
+| TaiwanStockTotalMarginPurchaseShortSaleTPEx | 上櫃整體市場融資融券 (2003-08-01~now；MarginPurchase/ShortSale 單位張、MarginPurchaseMoney 單位元) | Free | TodayBalance, YesBalance, buy, date, name, Return, sell |
 | TaiwanStockInstitutionalInvestorsBuySell | 三大法人買賣 | Free(w/ data_id) | date, stock_id, buy, name, sell |
 | TaiwanStockTotalInstitutionalInvestors | 整體三大法人 | Free | buy, date, name, sell |
 | TaiwanStockShareholding | 外資持股 | Free(w/ data_id) | date, stock_id, ForeignInvestmentShares, ForeignInvestmentSharesRatio |

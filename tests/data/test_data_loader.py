@@ -451,6 +451,80 @@ def test_taiwan_stock_margin_purchase_short_sale_total(data_loader):
     )
 
 
+def test_taiwan_stock_margin_purchase_short_sale_total_tpex_mock():
+    # mock API 回應, 不打正式 FinMind API (樣本: 2026-12-10)
+    response_data = [
+        {
+            "TodayBalance": 1905679,
+            "YesBalance": 1903331,
+            "buy": 43262,
+            "date": "2026-12-10",
+            "name": "MarginPurchase",
+            "Return": 2681,
+            "sell": 38233,
+        },
+        {
+            "TodayBalance": 26180,
+            "YesBalance": 25732,
+            "buy": 2647,
+            "date": "2026-12-10",
+            "name": "ShortSale",
+            "Return": 452,
+            "sell": 3547,
+        },
+        {
+            "TodayBalance": 134277793000,
+            "YesBalance": 133566904000,
+            "buy": 4589784000,
+            "date": "2026-12-10",
+            "name": "MarginPurchaseMoney",
+            "Return": 164102000,
+            "sell": 3714793000,
+        },
+    ]
+    response = mock.Mock()
+    response.json.return_value = {
+        "msg": "success",
+        "status": 200,
+        "data": response_data,
+    }
+    data_loader = DataLoader()
+    with mock.patch(
+        "FinMind.data.finmind_api.request_get", return_value=response
+    ) as request_get:
+        data = data_loader.taiwan_stock_margin_purchase_short_sale_total_tpex(
+            start_date="2026-12-10", end_date="2026-12-10"
+        )
+    request_get.assert_called_once()
+    params = request_get.call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanStockTotalMarginPurchaseShortSaleTPEx"
+    assert params["start_date"] == "2026-12-10"
+    assert params["end_date"] == "2026-12-10"
+    assert request_get.call_args.args[1].endswith("/v4/data")
+    assert_data(
+        data,
+        [
+            "TodayBalance",
+            "YesBalance",
+            "buy",
+            "date",
+            "name",
+            "Return",
+            "sell",
+        ],
+    )
+    assert data["name"].tolist() == [
+        "MarginPurchase",
+        "ShortSale",
+        "MarginPurchaseMoney",
+    ]
+    margin = data[data["name"] == "MarginPurchase"].iloc[0]
+    assert margin["buy"] == 43262
+    assert margin["TodayBalance"] == 1905679
+    money = data[data["name"] == "MarginPurchaseMoney"].iloc[0]
+    assert money["TodayBalance"] == 134277793000
+
+
 def test_taiwan_stock_institutional_investors(data_loader):
     data = data_loader.taiwan_stock_institutional_investors(
         "2330", "2020-04-02"

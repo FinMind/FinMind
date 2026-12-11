@@ -623,6 +623,38 @@ class DataLoader(FinMindApi):
         )
         return stock_margin_total
 
+    def taiwan_stock_margin_purchase_short_sale_total_tpex(
+        self, start_date: str, end_date: str = "", timeout: int = None
+    ) -> pd.DataFrame:
+        """get 上櫃整體市場融資融券表
+        資料區間: 2003-08-01 ~ now
+        範圍: 所有上櫃有價證券(含 ETF、ETN 等可信用交易標的)的融資融券合計;
+        上市市場請用 taiwan_stock_margin_purchase_short_sale_total, 兩表欄位相同可直接合併
+        單位: name 為 MarginPurchase(融資)、ShortSale(融券) 時為張;
+        name 為 MarginPurchaseMoney(融資金額) 時為元
+
+        :param start_date (str): 起始日期("2026-12-01")
+        :param end_date (str): 結束日期("2026-12-10")
+        :param timeout (int): timeout seconds, default None
+
+        :return: 上櫃整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSaleTPEx
+        :rtype pd.DataFrame
+        :rtype column TodayBalance (int): 今日餘額
+        :rtype column YesBalance (int): 昨日餘額
+        :rtype column buy (int): 買進
+        :rtype column date (str): 日期
+        :rtype column name (str): 種類(MarginPurchase/ShortSale/MarginPurchaseMoney)
+        :rtype column Return (int): 現金/券償還
+        :rtype column sell (int): 賣出
+        """
+        stock_margin_total_tpex = self.get_data(
+            dataset=Dataset.TaiwanStockTotalMarginPurchaseShortSaleTPEx,
+            start_date=start_date,
+            end_date=end_date,
+            timeout=timeout,
+        )
+        return stock_margin_total_tpex
+
     def taiwan_stock_institutional_investors(
         self,
         stock_id: str = "",

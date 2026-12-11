@@ -47,6 +47,9 @@ class Dataset(str, Enum):
     TaiwanStockTotalMarginPurchaseShortSale = (
         "TaiwanStockTotalMarginPurchaseShortSale"
     )
+    TaiwanStockTotalMarginPurchaseShortSaleTPEx = (
+        "TaiwanStockTotalMarginPurchaseShortSaleTPEx"
+    )
     EuropeStockInfo = "EuropeStockInfo"
     JapanStockInfo = "JapanStockInfo"
     GoldPrice = "GoldPrice"
@@ -188,6 +191,9 @@ class Translation(str, Enum):
     TaiwanOption = "TaiwanOption"
     TaiwanStockTotalMarginPurchaseShortSale = (
         "TaiwanStockTotalMarginPurchaseShortSale"
+    )
+    TaiwanStockTotalMarginPurchaseShortSaleTPEx = (
+        "TaiwanStockTotalMarginPurchaseShortSaleTPEx"
     )
     TaiwanStockMarginPurchaseShortSale = "TaiwanStockMarginPurchaseShortSale"
     USStockPrice = "USStockPrice"
