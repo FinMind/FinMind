@@ -729,6 +729,39 @@ class DataLoader(FinMindApi):
         )
         return stock_institutional_investors_total
 
+    def taiwan_stock_institutional_investors_total_tpex(
+        self, start_date: str, end_date: str = "", timeout: int = None
+    ) -> pd.DataFrame:
+        """get 上櫃整體市場三大法人買賣表
+        資料區間 2007-01-02 起, 統計範圍為上櫃有價證券(含上櫃股票、權證、
+        ETF、ETN、TDR、受益證券, 不含可轉債), 單位: 元。
+        各時期可用的 name 不同:
+        2007-01-02 ~ 2014-11-28: Foreign_Investor, Investment_Trust,
+        Dealer, total;
+        2014-12-01 起自營商拆為 Dealer_self, Dealer_Hedging(不再有 Dealer);
+        2018-01-15 起增加 Foreign_Dealer_Self。
+        total 不含外資自營商(Foreign_Dealer_Self 已計入自營商)。
+        欄位與上市版 TaiwanStockTotalInstitutionalInvestors 相同, 可直接合併。
+
+        :param start_date (str): 起始日期("2018-01-01")
+        :param end_date (str): 結束日期("2021-03-06")
+        :param timeout (int): timeout seconds, default None
+
+        :return: 上櫃整體市場三大法人買賣表 TaiwanStockTotalInstitutionalInvestorsTPEx
+        :rtype pd.DataFrame
+        :rtype column name (str): 種類
+        :rtype column buy (int): 買進(元)
+        :rtype column sell (int): 賣出(元)
+        :rtype column date (str): 日期
+        """
+        stock_institutional_investors_total_tpex = self.get_data(
+            dataset=Dataset.TaiwanStockTotalInstitutionalInvestorsTPEx,
+            start_date=start_date,
+            end_date=end_date,
+            timeout=timeout,
+        )
+        return stock_institutional_investors_total_tpex
+
     def taiwan_stock_shareholding(
         self,
         stock_id: str = "",

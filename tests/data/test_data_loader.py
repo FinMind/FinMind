@@ -490,6 +490,51 @@ def test_taiwan_stock_institutional_investors_total(data_loader):
     assert_data(data, ["buy", "date", "name", "sell"])
 
 
+def test_taiwan_stock_institutional_investors_total_tpex_mock():
+    # mock HTTP 回應, 不打真 FinMind API
+    response = mock.Mock()
+    response.json.return_value = {
+        "msg": "success",
+        "status": 200,
+        "data": [
+            {
+                "name": "Foreign_Investor",
+                "buy": 50408348730,
+                "sell": 49130747676,
+                "date": "2026-12-10",
+            },
+            {
+                "name": "Investment_Trust",
+                "buy": 4936621360,
+                "sell": 2905620957,
+                "date": "2026-12-10",
+            },
+            {
+                "name": "total",
+                "buy": 60195422296,
+                "sell": 56323679596,
+                "date": "2026-12-10",
+            },
+        ],
+    }
+    loader = DataLoader()
+    with mock.patch(
+        "FinMind.data.finmind_api.request_get", return_value=response
+    ) as request_get:
+        data = loader.taiwan_stock_institutional_investors_total_tpex(
+            start_date="2026-12-10", end_date="2026-12-10", timeout=30
+        )
+    request_get.assert_called_once()
+    params = request_get.call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanStockTotalInstitutionalInvestorsTPEx"
+    assert params["start_date"] == "2026-12-10"
+    assert params["end_date"] == "2026-12-10"
+    assert request_get.call_args.kwargs["timeout"] == 30
+    assert_data(data, ["name", "buy", "sell", "date"])
+    assert len(data) == 3
+    assert data.loc[data["name"] == "total", "buy"].iloc[0] == 60195422296
+
+
 def test_taiwan_stock_shareholding(data_loader):
     data = data_loader.taiwan_stock_shareholding("2330", "2020-04-02")
     assert_data(
