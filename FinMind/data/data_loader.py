@@ -2867,7 +2867,14 @@ class DataLoader(FinMindApi):
                 date=date,
                 timeout=timeout,
             )
-        if not stock_id and not stock_id_list:
+        # 只有完全沒有篩選條件時才展開全市場股票清單；
+        # 有指定券商分點時直接依券商查詢，不逐檔下載全市場
+        if not (
+            stock_id
+            or stock_id_list
+            or securities_trader_id
+            or securities_trader_id_list
+        ):
             stock_id_list = self._get_stock_id_list(date, timeout)
 
         stock_trading_daily_report = self.get_data(
