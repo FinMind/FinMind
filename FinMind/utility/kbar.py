@@ -89,7 +89,11 @@ def _group_any(
         return np.full(len(df), bool(mask.any()))
     flag = pd.Series(mask, index=df.index)
     keys = [df[c] for c in group_columns]
-    return flag.groupby(keys, dropna=False).transform("any").to_numpy()
+    return (
+        flag.groupby(keys, dropna=False, observed=True)
+        .transform("any")
+        .to_numpy()
+    )
 
 
 def _stock_bar_start(
@@ -218,15 +222,29 @@ def resample_kbar(
         group_columns + ["_minute_of_day"], kind="mergesort"
     )
     result = (
-        work.groupby(group_columns + ["_bar_start"], sort=True, dropna=False)
+        work.groupby(
+            group_columns + ["_bar_start"],
+            sort=True,
+            dropna=False,
+            # categorical 分組欄位只輸出有資料的組合, 不產生不存在的 K 棒
+            observed=True,
+        )
         .agg(KBAR_AGG_FUNC)
         .reset_index()
     )
     result["minute"] = _format_minute(result["_bar_start"].to_numpy())
     result = result[columns]
     for column in columns:
-        if result[column].dtype != df[column].dtype:
-            result[column] = result[column].astype(df[column].dtype)
+        dtype = df[column].dtype
+        if result[column].dtype == dtype:
+            continue
+        if pd.api.types.is_integer_dtype(dtype) and len(result):
+            # 加總後的 volume 超出原整數型別範圍時保留較寬的型別, 避免溢位
+            info = np.iinfo(dtype)
+            values = result[column]
+            if values.min() < info.min or values.max() > info.max:
+                continue
+        result[column] = result[column].astype(dtype)
     return result.reset_index(drop=True)
 
 

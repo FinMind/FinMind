@@ -492,3 +492,73 @@ def test_resample_shuffled_input_same_result(period):
         pd.testing.assert_frame_equal(
             resample_kbar(shuffled, period), resample_kbar(df, period)
         )
+
+
+def test_resample_categorical_group_column_no_phantom_bars():
+    # 兩檔在不同時間區段成交; stock_id 為 categorical 時不應產生不存在的 K 棒
+    df = pd.DataFrame(
+        {
+            "date": ["2026-11-27"] * 2,
+            "minute": ["09:00:00", "10:00:00"],
+            "stock_id": pd.Categorical(["2330", "2317"]),
+            "open": [1.0, 2.0],
+            "high": [1.0, 2.0],
+            "low": [1.0, 2.0],
+            "close": [1.0, 2.0],
+            "volume": [10, 20],
+        }
+    )
+    result = resample_kbar(df, 60)
+    assert len(result) == 2
+    assert result["open"].notna().all()
+    assert result["volume"].sum() == 30
+
+
+def test_resample_volume_sum_not_overflow_small_int_dtype():
+    df = pd.DataFrame(
+        {
+            "date": ["2026-11-27"] * 2,
+            "minute": ["09:00:00", "09:01:00"],
+            "stock_id": ["2330"] * 2,
+            "open": [1.0, 1.0],
+            "high": [1.0, 1.0],
+            "low": [1.0, 1.0],
+            "close": [1.0, 1.0],
+            "volume": np.array([20000, 20000], dtype="int16"),
+        }
+    )
+    result = resample_kbar(df, 5)
+    assert result["volume"].tolist() == [40000]
+
+
+def _mock_async_request_get():
+    return mock.patch(
+        "FinMind.data.finmind_api.async_request_get", return_value=[]
+    )
+
+
+def test_get_data_batch_extra_params_overrides_existing_key(data_loader):
+    with _mock_async_request_get() as m:
+        data_loader.get_data(
+            dataset="TaiwanStockKBar",
+            data_id_list=["2330", "2317"],
+            start_date="2026-11-27",
+            extra_params={"period": "15min", "device": "custom"},
+        )
+    params_list = m.call_args.kwargs["params_list"]
+    assert [p["period"] for p in params_list] == ["15min", "15min"]
+    assert [p["device"] for p in params_list] == ["custom", "custom"]
+
+
+def test_get_data_securities_trader_batch_forwards_extra_params(
+    data_loader,
+):
+    with _mock_async_request_get() as m:
+        data_loader.get_data(
+            dataset="TaiwanStockTradingDailyReport",
+            securities_trader_id_list=["1020", "1021"],
+            start_date="2026-11-27",
+            extra_params={"stock_id": "2330"},
+        )
+    params_list = m.call_args.kwargs["params_list"]
+    assert [p["stock_id"] for p in params_list] == ["2330", "2330"]

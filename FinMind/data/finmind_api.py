@@ -167,6 +167,7 @@ class FinMindApi:
                 securities_trader_id_list=securities_trader_id_list,
                 start_date=start_date,
                 end_date=end_date,
+                extra_params=extra_params,
             )
         elif data_id_list:
             return self._get_data_with_async(
@@ -223,16 +224,18 @@ class FinMindApi:
         params_list = [
             self._compatible_endpoints_param(
                 self._compatible_api_version(
-                    params=dict(
-                        dataset=dataset,
-                        data_id=data_id,
-                        start_date=start_date,
-                        end_date=end_date,
-                        user_id=self.__user_id,
-                        password=self.__password,
-                        device=self.__device,
+                    params={
+                        **dict(
+                            dataset=dataset,
+                            data_id=data_id,
+                            start_date=start_date,
+                            end_date=end_date,
+                            user_id=self.__user_id,
+                            password=self.__password,
+                            device=self.__device,
+                        ),
                         **(extra_params or {}),
-                    )
+                    }
                 )
             )
             for data_id in data_id_list
@@ -261,9 +264,11 @@ class FinMindApi:
         start_date: str = "",
         end_date: str = "",
         timeout: int = None,
+        extra_params: typing.Optional[typing.Dict[str, str]] = None,
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
+        :param extra_params: 額外送給 API 的參數, 與 get_data 單一 id 時相同
         :return:
         """
         logger.info(
@@ -272,15 +277,18 @@ class FinMindApi:
         params_list = [
             self._compatible_endpoints_param(
                 self._compatible_api_version(
-                    params=dict(
-                        dataset=dataset,
-                        securities_trader_id=securities_trader_id,
-                        start_date=start_date,
-                        end_date=end_date,
-                        user_id=self.__user_id,
-                        password=self.__password,
-                        device=self.__device,
-                    )
+                    params={
+                        **dict(
+                            dataset=dataset,
+                            securities_trader_id=securities_trader_id,
+                            start_date=start_date,
+                            end_date=end_date,
+                            user_id=self.__user_id,
+                            password=self.__password,
+                            device=self.__device,
+                        ),
+                        **(extra_params or {}),
+                    }
                 )
             )
             for securities_trader_id in securities_trader_id_list
