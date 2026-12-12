@@ -13,6 +13,9 @@ class Dataset(str, Enum):
     TaiwanStockTotalInstitutionalInvestors = (
         "TaiwanStockTotalInstitutionalInvestors"
     )
+    TaiwanStockTotalInstitutionalInvestorsTPEx = (
+        "TaiwanStockTotalInstitutionalInvestorsTPEx"
+    )
     TaiwanStockShareholding = "TaiwanStockShareholding"
     TaiwanStockPER = "TaiwanStockPER"
     TaiwanStockPrice = "TaiwanStockPrice"
