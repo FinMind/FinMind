@@ -151,9 +151,11 @@ class FinMindApi:
         timeout: int = 60,
         use_async: bool = False,
         max_retry_times: int = 30,
+        extra_params: typing.Optional[typing.Dict[str, str]] = None,
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
+        :param extra_params: 額外送給 API 的參數 (e.g. {"period": "15min"})
         :return:
         """
         # 只要傳入 id 列表就走非同步批次下載，不再依賴 use_async 旗標。
@@ -169,6 +171,7 @@ class FinMindApi:
                 data_id=data_id,
                 start_date=start_date,
                 end_date=end_date,
+                extra_params=extra_params,
                 **timeout_kwargs,
             )
         elif data_id_list:
@@ -179,6 +182,7 @@ class FinMindApi:
                 start_date=start_date,
                 end_date=end_date,
                 max_retry_times=max_retry_times,
+                extra_params=extra_params,
                 **timeout_kwargs,
             )
         else:
@@ -194,6 +198,8 @@ class FinMindApi:
                 password=self.__password,
                 device=self.__device,
             )
+            if extra_params:
+                params.update(extra_params)
             params = self._compatible_api_version(params)
             params = self._compatible_endpoints_param(params)
             url = self._dispatcher_url(dataset)
@@ -214,10 +220,12 @@ class FinMindApi:
         end_date: str = "",
         timeout: int = 60,
         max_retry_times: int = 10,
+        extra_params: typing.Optional[typing.Dict[str, str]] = None,
         securities_trader_id: str = "",
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
+        :param extra_params: 額外送給 API 的參數 (e.g. {"period": "15min"})
         :param securities_trader_id: 有值時每個 request 都帶上券商分點篩選
         :return:
         """
@@ -225,20 +233,23 @@ class FinMindApi:
         params_list = [
             self._compatible_endpoints_param(
                 self._compatible_api_version(
-                    params=dict(
-                        dataset=dataset,
-                        data_id=data_id,
-                        start_date=start_date,
-                        end_date=end_date,
-                        user_id=self.__user_id,
-                        password=self.__password,
-                        device=self.__device,
+                    params={
+                        **dict(
+                            dataset=dataset,
+                            data_id=data_id,
+                            start_date=start_date,
+                            end_date=end_date,
+                            user_id=self.__user_id,
+                            password=self.__password,
+                            device=self.__device,
+                        ),
                         **(
                             {"securities_trader_id": securities_trader_id}
                             if securities_trader_id
                             else {}
                         ),
-                    )
+                        **(extra_params or {}),
+                    }
                 )
             )
             for data_id in data_id_list
@@ -267,10 +278,12 @@ class FinMindApi:
         start_date: str = "",
         end_date: str = "",
         timeout: int = None,
+        extra_params: typing.Optional[typing.Dict[str, str]] = None,
         data_id: str = "",
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
+        :param extra_params: 額外送給 API 的參數, 與 get_data 單一 id 時相同
         :param data_id: 有值時每個 request 都帶上股票代號篩選
         :return:
         """
@@ -280,16 +293,19 @@ class FinMindApi:
         params_list = [
             self._compatible_endpoints_param(
                 self._compatible_api_version(
-                    params=dict(
-                        dataset=dataset,
-                        securities_trader_id=securities_trader_id,
-                        start_date=start_date,
-                        end_date=end_date,
-                        user_id=self.__user_id,
-                        password=self.__password,
-                        device=self.__device,
+                    params={
+                        **dict(
+                            dataset=dataset,
+                            securities_trader_id=securities_trader_id,
+                            start_date=start_date,
+                            end_date=end_date,
+                            user_id=self.__user_id,
+                            password=self.__password,
+                            device=self.__device,
+                        ),
                         **({"data_id": data_id} if data_id else {}),
-                    )
+                        **(extra_params or {}),
+                    }
                 )
             )
             for securities_trader_id in securities_trader_id_list
