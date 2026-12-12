@@ -161,22 +161,29 @@ class FinMindApi:
         # 只要傳入 id 列表就走非同步批次下載，不再依賴 use_async 旗標。
         # 過去 use_async 預設 False 時 sync 分支會忽略 data_id_list、
         # 只用空的 data_id 查詢，導致回傳空 DataFrame。
+        # 批次路徑也要帶上另一個篩選條件與 timeout，與單一 id 路徑一致；
+        # timeout 為 None 時沿用批次函式預設值。
+        timeout_kwargs = {} if timeout is None else {"timeout": timeout}
         if securities_trader_id_list:
             return self._get_data_with_async_with_securities_trader_id(
                 dataset=dataset,
                 securities_trader_id_list=securities_trader_id_list,
+                data_id=data_id,
                 start_date=start_date,
                 end_date=end_date,
                 extra_params=extra_params,
+                **timeout_kwargs,
             )
         elif data_id_list:
             return self._get_data_with_async(
                 dataset=dataset,
                 data_id_list=data_id_list,
+                securities_trader_id=securities_trader_id,
                 start_date=start_date,
                 end_date=end_date,
                 max_retry_times=max_retry_times,
                 extra_params=extra_params,
+                **timeout_kwargs,
             )
         else:
             logger.info(f"download {dataset}, data_id: {data_id}")
@@ -214,10 +221,12 @@ class FinMindApi:
         timeout: int = 60,
         max_retry_times: int = 10,
         extra_params: typing.Optional[typing.Dict[str, str]] = None,
+        securities_trader_id: str = "",
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
         :param extra_params: 額外送給 API 的參數 (e.g. {"period": "15min"})
+        :param securities_trader_id: 有值時每個 request 都帶上券商分點篩選
         :return:
         """
         logger.info(f"download {dataset}, data_id: {data_id_list}")
@@ -233,6 +242,11 @@ class FinMindApi:
                             user_id=self.__user_id,
                             password=self.__password,
                             device=self.__device,
+                        ),
+                        **(
+                            {"securities_trader_id": securities_trader_id}
+                            if securities_trader_id
+                            else {}
                         ),
                         **(extra_params or {}),
                     }
@@ -265,10 +279,12 @@ class FinMindApi:
         end_date: str = "",
         timeout: int = None,
         extra_params: typing.Optional[typing.Dict[str, str]] = None,
+        data_id: str = "",
     ) -> pd.DataFrame:
         """
         :param params: finmind api參數
         :param extra_params: 額外送給 API 的參數, 與 get_data 單一 id 時相同
+        :param data_id: 有值時每個 request 都帶上股票代號篩選
         :return:
         """
         logger.info(
@@ -287,6 +303,7 @@ class FinMindApi:
                             password=self.__password,
                             device=self.__device,
                         ),
+                        **({"data_id": data_id} if data_id else {}),
                         **(extra_params or {}),
                     }
                 )
