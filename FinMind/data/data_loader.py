@@ -2602,7 +2602,11 @@ class DataLoader(FinMindApi):
         :param stock_id (Union(str, List[str])): 股票代號("2330")，也支援 3 碼指數代號
             (例 "001"=加權指數, "101"=櫃買加權)；完整指數對照表：
             https://finmind.github.io/tutor/TaiwanMarket/IndexCodes/
-            可傳 list 一次取多檔；目前留空則回傳全部股票。
+            也支援 6 碼權證代號 (例 "030001"、"05170T")，欄位與個股相同；
+            權證代號請以字串傳入，保留開頭的 0。
+            可傳 list 一次取多檔，個股、指數與權證可混在同一個 list，
+            回傳順序同請求 (例 ["2330", "030001", "05170T"])；
+            目前留空則回傳全部股票 (只含個股，不含權證；權證須帶 data_id 查詢)。
             依臺灣證券交易所規範，自 2027-02-01 起，
             台股即時報價 snapshot 每次請求最多 50 檔，
             且不再支援不帶 data_id 一次取得全部股票，
@@ -2662,6 +2666,9 @@ class DataLoader(FinMindApi):
         :rtype column odd_lot_is_simulated (bool): (Sponsor Pro) 是否為零股試撮
         標註 (Sponsor Pro) 的欄位僅 Sponsor Pro 會員回傳，Sponsor 會員的
         DataFrame 不含這些欄位；指數代號也不含這些欄位。
+        權證 (Sponsor Pro)：欄位與個股相同；更新頻率依成交活躍度分級，
+        最近 300 秒內有成交約每秒更新、近 5 個交易日有成交約 5 秒更新、
+        其餘約 10 秒更新。Sponsor 會員查權證同個股約 10 秒更新。
         上市櫃盤前試撮 (Sponsor Pro)：08:30~09:00 尚未成交的股票，close 為試撮價、
         volume / total_volume 為試撮累計量、date 為試撮時間、TickType 為 0；
         09:00 開盤後以實際成交為準。興櫃股票沒有盤前試撮。

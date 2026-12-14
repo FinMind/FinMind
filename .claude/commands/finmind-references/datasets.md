@@ -158,7 +158,7 @@ All real-time datasets require **Sponsor** tier.
 
 | Dataset | Description | Key Columns |
 |---------|------------|-------------|
-| taiwan_stock_tick_snapshot | 台股即時資訊（Sponsor 約 10 秒更新；Sponsor Pro 約每秒更新） | close, high, low, open, volume, total_volume, change_price, change_rate, date, stock_id（Sponsor Pro 另有下表欄位） |
+| taiwan_stock_tick_snapshot | 台股即時資訊，含個股、指數、權證（Sponsor 約 10 秒更新；Sponsor Pro 約每秒更新，權證依成交活躍度 1／5／10 秒） | close, high, low, open, volume, total_volume, change_price, change_rate, date, stock_id（Sponsor Pro 另有下表欄位） |
 | TaiwanFutOptTickInfo | 期貨選擇權即時總覽 | code, callput, date, name |
 | taiwan_futures_snapshot | 期貨即時資訊 | open, high, low, close, volume, total_volume, change_price, change_rate, date, futures_id |
 | taiwan_options_snapshot | 選擇權即時資訊 | open, high, low, close, volume, total_volume, change_price, change_rate, date, options_id |
@@ -201,6 +201,15 @@ Sponsor Pro 另有上市櫃盤中零股（09:00~13:30）：`odd_lot_` 開頭的 
 - **槓桿 / 反向 / 衍生**：`054` 大蘋果反向一倍, `055` 大蘋果正向兩倍, `058` 加權指數掩護性買權, `059` 台股期貨指數, `090` 電子類反向, `091` 電子類兩倍槓桿
 
 完整對照表：https://finmind.github.io/tutor/TaiwanMarket/IndexCodes/
+
+### taiwan_stock_tick_snapshot 權證（6 碼 data_id）
+
+`data_id` 也支援 6 碼權證代號（例 `030001`、`05170T`、`04609T`），請以字串傳入、保留開頭的 0：
+
+- 欄位與個股完全相同：Sponsor 會員 20 欄（約 10 秒更新），Sponsor Pro 會員另有上表額外欄位（五檔等）。
+- 可與個股混在同一個 list 查詢，回傳順序同請求，例 `stock_id=["2330", "030001", "05170T"]`。
+- 不帶 `data_id`（一次拿全部）時只回個股，**不含權證**；權證須帶 `data_id` 查詢。
+- Sponsor Pro 權證更新頻率依成交活躍度分級：最近 300 秒內有成交約每秒、近 5 個交易日有成交約 5 秒、其餘約 10 秒。
 
 ## Taiwan Market - Convertible Bond
 
