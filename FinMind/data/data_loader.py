@@ -442,6 +442,59 @@ class DataLoader(FinMindApi):
         )
         return stock_after_hours_fixed_price_trading
 
+    def taiwan_gold_spot_price(
+        self,
+        stock_id: str = "",
+        start_date: str = "",
+        end_date: str = "",
+        timeout: int = None,
+    ) -> pd.DataFrame:
+        """get 台灣黃金現貨日成交資訊
+        Taiwan Gold Spot Daily Price (TPEx)
+
+        資料區間 {上線首日，merge 前填入} ~ now。
+        黃金現貨代號：AU9901 臺銀金、AU9902 一銀金。
+        價格單位：新臺幣元／台錢（1 台錢 = 3.75 公克）；成交量單位：台錢。
+        close 為當日最後一筆成交價；當日無成交時，
+        close、max、min、average_price 為 0。
+        不提供開盤價與成交金額。
+        資料來源：金融監督管理委員會證券期貨局（櫃買中心），
+        依政府資料開放授權條款第 1 版。
+
+        :param stock_id (str): 黃金現貨代號("AU9901")
+            不帶時回傳 start_date 當日全部代號（Backer 以上）
+        :param start_date (str): 起始日期("2026-12-15")
+        :param end_date (str): 結束日期("2026-12-15")
+        :param timeout (int): timeout seconds, default None
+
+        :return: 台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice
+        :rtype pd.DataFrame
+        :rtype column date (str): 日期 Date
+        :rtype column stock_id (str): 黃金現貨代號 Gold spot ID
+        :rtype column close (float): 收盤價，當日最後一筆成交價（元／台錢）
+            Last traded price of the day (TWD per 3.75 g)
+        :rtype column max (float): 最高價（元／台錢） Highest price
+        :rtype column min (float): 最低價（元／台錢） Lowest price
+        :rtype column average_price (float): 成交均價（元／台錢）
+            Average traded price
+        :rtype column bid_price (float): 最後買進報價（元／台錢）
+            Last bid quote
+        :rtype column ask_price (float): 最後賣出報價（元／台錢）
+            Last ask quote
+        :rtype column Trading_Volume (int): 成交量（台錢）
+            Trading volume (unit: 3.75 g)
+        :rtype column Trading_turnover (int): 成交筆數
+            Number of transactions
+        """
+        gold_spot_price = self.get_data(
+            dataset=Dataset.TaiwanGoldSpotPrice,
+            data_id=stock_id,
+            start_date=start_date,
+            end_date=end_date,
+            timeout=timeout,
+        )
+        return gold_spot_price
+
     def taiwan_stock_loan_collateral_balance(
         self,
         stock_id: str = "",
