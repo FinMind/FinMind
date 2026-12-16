@@ -462,7 +462,8 @@ class DataLoader(FinMindApi):
         依政府資料開放授權條款第 1 版。
 
         :param stock_id (str): 黃金現貨代號("AU9901")
-            不帶時回傳 start_date 當日全部代號（Backer 以上）
+            不帶時回傳期間內全部代號（Backer 以上），
+            只要單日請將 start_date、end_date 設為同一天
         :param start_date (str): 起始日期("2026-12-15")
         :param end_date (str): 結束日期("2026-12-15")
         :param timeout (int): timeout seconds, default None
