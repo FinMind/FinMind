@@ -74,7 +74,7 @@ For point-in-time research or backtests, do not join these datasets to market da
 | TaiwanStockDayTradingSuspension | 暫停先賣後買當沖 | Backer | start_date, end_date | stock_id, date, end_date, reason |
 | TaiwanStockPriceLimit | 每日漲跌停價 (2000-01-01~now) | Free(w/ data_id) | data_id, start_date | date, stock_id, reference_price, limit_up, limit_down |
 | TaiwanStockAfterHoursFixedPriceTrading | 盤後定價交易（上市 2004-12-24~now，上櫃自 2011-01-03；volume/unfilled_*_volume 單位：張） | Backer | date, stock_id, market, price, volume, trading_turnover, trading_money, unfilled_buy_volume, unfilled_sell_volume |
-| TaiwanGoldSpotPrice | 台灣黃金現貨日成交資訊（{上線首日，merge 前填入}~now；AU9901 臺銀金、AU9902 一銀金；價格單位元／台錢、成交量單位台錢，1 台錢 = 3.75 公克；close 為當日最後一筆成交價，無成交時成交價欄為 0；無開盤價與成交金額） | Free(w/ data_id) | data_id, start_date, end_date | date, stock_id, close, max, min, average_price, bid_price, ask_price, Trading_Volume, Trading_turnover |
+| TaiwanGoldSpotPrice | 台灣黃金現貨日成交資訊（2015-01-05~now；AU9901 臺銀金、AU9902 一銀金；價格單位元／台錢、成交量單位台錢，1 台錢 = 3.75 公克，2025-10-01 前成交量已換算成台錢；無成交時價格與成交量為 0；無開盤價、收盤價） | Free(w/ data_id) | data_id, start_date, end_date | date, stock_id, max, min, average_price, Trading_Volume, Trading_turnover |
 
 ## Taiwan Market - Chip / Institutional
 
