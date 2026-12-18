@@ -2195,6 +2195,71 @@ def test_taiwan_stock_after_hours_fixed_price_trading(data_loader):
     assert (df["market"] == "twse").all()
 
 
+GOLD_SPOT_PRICE_ROWS = [
+    {
+        "date": "2026-12-15",
+        "stock_id": "AU9901",
+        "max": 14840.0,
+        "min": 14619.0,
+        "average_price": 14712.8,
+        "Trading_Volume": 595,
+        "Trading_turnover": 146,
+    },
+    {
+        "date": "2026-12-15",
+        "stock_id": "AU9902",
+        "max": 14818.0,
+        "min": 14635.0,
+        "average_price": 14745.9,
+        "Trading_Volume": 228,
+        "Trading_turnover": 24,
+    },
+]
+
+
+@pytest.mark.parametrize(
+    "stock_id, rows",
+    [
+        ("AU9901", GOLD_SPOT_PRICE_ROWS[:1]),
+        ("", GOLD_SPOT_PRICE_ROWS),
+    ],
+)
+def test_taiwan_gold_spot_price_mock(stock_id, rows):
+    # mock HTTP 回應, 不打真 FinMind API
+    response = mock.Mock()
+    response.json.return_value = {"msg": "success", "status": 200, "data": rows}
+    loader = DataLoader()
+    with mock.patch(
+        "FinMind.data.finmind_api.request_get", return_value=response
+    ) as request_get:
+        data = loader.taiwan_gold_spot_price(
+            stock_id=stock_id,
+            start_date="2026-12-15",
+            end_date="2026-12-15",
+            timeout=30,
+        )
+    request_get.assert_called_once()
+    params = request_get.call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanGoldSpotPrice"
+    assert params["data_id"] == stock_id
+    assert params["start_date"] == "2026-12-15"
+    assert params["end_date"] == "2026-12-15"
+    assert request_get.call_args.kwargs["timeout"] == 30
+    assert_data(
+        data,
+        [
+            "date",
+            "stock_id",
+            "max",
+            "min",
+            "average_price",
+            "Trading_Volume",
+            "Trading_turnover",
+        ],
+    )
+    assert data.to_dict("records") == rows
+
+
 def test_taiwan_stock_loan_collateral_balance(data_loader):
     df = data_loader.taiwan_stock_loan_collateral_balance(
         stock_id="2330",
