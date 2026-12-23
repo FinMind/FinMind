@@ -1248,12 +1248,12 @@ class DataLoader(FinMindApi):
         :rtype column date (str): 日期
         :rtype column stock_id (str): 股票代碼
         :rtype column before_price (float): 除權息前收盤價
-        :rtype column after_price (float): 除權息後收盤價
-        :rtype column stock_and_cache_dividend (float): 權息值
-        :rtype column stock_or_cache_dividend (str): 權/息
+        :rtype column after_price (float): 除權息參考價（交易所公布值，非實際成交價）
+        :rtype column stock_and_cache_dividend (float): 權值+息值
+        :rtype column stock_or_cache_dividend (str): 權/息（上市：權、息、權息；上櫃：除權、除息、除權息）
         :rtype column max_price (float): 漲停價格
         :rtype column min_price (float): 跌停價格
-        :rtype column open_price (float): 開盤價
+        :rtype column open_price (float): 開盤競價基準（交易所公布值，非實際開盤價）
         :rtype column reference_price (float): 減除股利參考價
         """
         stock_dividend_result = self.get_data(
