@@ -442,6 +442,56 @@ class DataLoader(FinMindApi):
         )
         return stock_after_hours_fixed_price_trading
 
+    def taiwan_gold_spot_price(
+        self,
+        stock_id: str = "",
+        start_date: str = "",
+        end_date: str = "",
+        timeout: int = None,
+    ) -> pd.DataFrame:
+        """get 台灣黃金現貨日成交資訊
+        Taiwan Gold Spot Daily Price (TPEx)
+
+        資料區間 2015-01-05 ~ now。
+        黃金現貨代號：AU9901 臺銀金、AU9902 一銀金。
+        價格單位：新臺幣元／台錢（1 台錢 = 3.75 公克）；成交量單位：台錢。
+        2025-10-01 前的成交量已換算成台錢（交易單位當天由台兩改為台錢）。
+        當日無成交時，max、min、average_price、Trading_Volume 為 0。
+        來源未提供開盤價與收盤價，以最高價、最低價、成交均價呈現。
+        資料來源：金融監督管理委員會證券期貨局（櫃買中心），
+        依政府資料開放授權條款第 1 版。
+
+        :param stock_id (str): 黃金現貨代號("AU9901")
+            不帶時回傳期間內全部代號（Backer 以上），
+            只要單日請將 start_date、end_date 設為同一天
+        :param start_date (str): 起始日期("2026-12-15")
+        :param end_date (str): 結束日期("2026-12-15")
+        :param timeout (int): timeout seconds, default None
+
+        :return: 台灣黃金現貨日成交資訊 TaiwanGoldSpotPrice
+        :rtype pd.DataFrame
+        :rtype column date (str): 日期 Date
+        :rtype column stock_id (str): 黃金現貨代號 Gold spot ID
+        :rtype column max (float): 最高價，當日成交最高價（元／台錢）
+            Highest trade price of the day (TWD per mace)
+        :rtype column min (float): 最低價，當日成交最低價（元／台錢）
+            Lowest trade price of the day (TWD per mace)
+        :rtype column average_price (float): 成交均價，當日成交均價（元／台錢）
+            Average trade price of the day (TWD per mace)
+        :rtype column Trading_Volume (int): 成交量（台錢，1 台錢 = 3.75 公克）
+            Trading volume in mace (1 mace = 3.75 g)
+        :rtype column Trading_turnover (int): 成交筆數
+            Number of trades
+        """
+        gold_spot_price = self.get_data(
+            dataset=Dataset.TaiwanGoldSpotPrice,
+            data_id=stock_id,
+            start_date=start_date,
+            end_date=end_date,
+            timeout=timeout,
+        )
+        return gold_spot_price
+
     def taiwan_stock_loan_collateral_balance(
         self,
         stock_id: str = "",

@@ -148,6 +148,7 @@ class Dataset(str, Enum):
     TaiwanStockAfterHoursFixedPriceTrading = (
         "TaiwanStockAfterHoursFixedPriceTrading"
     )
+    TaiwanGoldSpotPrice = "TaiwanGoldSpotPrice"
     TaiwanStockLoanCollateralBalance = "TaiwanStockLoanCollateralBalance"
     TaiwanStockActiveETFHolding = "TaiwanStockActiveETFHolding"
     TaiwanStockActiveETFHoldingChange = "TaiwanStockActiveETFHoldingChange"

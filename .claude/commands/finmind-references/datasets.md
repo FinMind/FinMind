@@ -10,7 +10,7 @@ Complete dataset list with column details, tier requirements, and parameter spec
 - [Taiwan Market - Derivative (18 datasets)](#taiwan-market---derivative)
 - [Taiwan Market - Real-Time (4 datasets, Sponsor)](#taiwan-market---real-time)
 - [Taiwan Market - Convertible Bond (6 datasets)](#taiwan-market---convertible-bond)
-- [Taiwan Market - Others (3 datasets)](#taiwan-market---others)
+- [Taiwan Market - Others (4 datasets)](#taiwan-market---others)
 - [International Markets (8 datasets)](#international-markets)
 - [Global Economic Data (6 datasets)](#global-economic-data)
 
@@ -231,6 +231,7 @@ All convertible bond datasets require **Backer** or **Sponsor** tier.
 | TaiwanStockNews | 相關新聞 | Free | date, stock_id, description, link, source, title |
 | TaiwanBusinessIndicator | 景氣對策信號 | Backer | date, leading, coincident, lagging, monitoring, monitoring_color |
 | TaiwanStockIndustryChain | 產業鏈 | Backer | stock_id, industry, sub_industry, date |
+| TaiwanGoldSpotPrice | 台灣黃金現貨日成交資訊（2015-01-05~now；AU9901 臺銀金、AU9902 一銀金；價格單位元／台錢、成交量單位台錢，1 台錢 = 3.75 公克，2025-10-01 前成交量已換算成台錢；無成交時價格與成交量為 0；無開盤價、收盤價） | Free(w/ data_id) | date, stock_id, max, min, average_price, Trading_Volume, Trading_turnover |
 
 ## International Markets
 
