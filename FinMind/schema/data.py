@@ -142,6 +142,10 @@ class Dataset(str, Enum):
         "TaiwanStockDayTradingBorrowingFeeRate"
     )
     TaiwanFuturesSpreadTrading = "TaiwanFuturesSpreadTrading"
+    TaiwanFuturesBlockTradingDailyReport = (
+        "TaiwanFuturesBlockTradingDailyReport"
+    )
+    TaiwanOptionBlockTradingDailyReport = "TaiwanOptionBlockTradingDailyReport"
     TaiwanFuturesFinalSettlementPrice = "TaiwanFuturesFinalSettlementPrice"
     TaiwanOptionFinalSettlementPrice = "TaiwanOptionFinalSettlementPrice"
     TaiwanStockBlockTrade = "TaiwanStockBlockTrade"

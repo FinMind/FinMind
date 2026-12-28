@@ -2117,6 +2117,92 @@ class DataLoader(FinMindApi):
         )
         return futures_spread_trading
 
+    def taiwan_futures_block_trading_daily_report(
+        self,
+        futures_id: str = "",
+        date: str = "",
+        timeout: int = None,
+    ) -> pd.DataFrame:
+        """get 期貨鉅額交易買賣日報表（Backer、Sponsor 會員可用）
+        Futures block trading daily report (by futures dealer)
+
+        資料區間 2026-12-24 ~ now，單次請求只提供一天資料。
+        每列是「一家期貨商在一個契約、一個價位」的合計，不是逐筆成交；
+        同價位有多家買方或賣方時，無法得知誰和誰成交。
+        期貨商代號 999 結尾、名稱帶「自營」的是期貨商自營；
+        其餘不能視為期貨商自己的部位。
+        沒有鉅額交易的日子沒有資料。
+
+        :param futures_id (str): 期貨代號("TX")，不帶時回傳當日全部商品
+        :param date (str): 日期("2026-12-24")
+        :param timeout (int): timeout seconds, default None
+
+        :return: 期貨鉅額交易買賣日報表 TaiwanFuturesBlockTradingDailyReport
+        :rtype pd.DataFrame
+        :rtype column date (str): 交易日期 Trading date
+        :rtype column futures_id (str): 期貨代碼 Product code
+        :rtype column contract_date (str): 契約月份("202701") Contract month
+        :rtype column price (float): 成交價 Trade price
+        :rtype column dealer_code (str): 期貨商代號("F002000") Dealer code
+        :rtype column dealer_name (str): 期貨商名稱 Dealer name
+        :rtype column buy (int): 買進口數 Buy volume (contracts)
+        :rtype column sell (int): 賣出口數 Sell volume (contracts)
+        :rtype column trading_session (str): 交易時段，
+            position 一般時段、after_market 盤後時段
+            Trading session (position: regular, after_market: after-hours)
+        """
+        futures_block_trading_daily_report = self.get_data(
+            dataset=Dataset.TaiwanFuturesBlockTradingDailyReport,
+            data_id=futures_id,
+            start_date=date,
+            timeout=timeout,
+        )
+        return futures_block_trading_daily_report
+
+    def taiwan_option_block_trading_daily_report(
+        self,
+        option_id: str = "",
+        date: str = "",
+        timeout: int = None,
+    ) -> pd.DataFrame:
+        """get 選擇權鉅額交易買賣日報表（Backer、Sponsor 會員可用）
+        Options block trading daily report (by futures dealer)
+
+        資料區間 2026-12-24 ~ now，單次請求只提供一天資料。
+        每列是「一家期貨商在一個契約、一個價位」的合計，不是逐筆成交；
+        同價位有多家買方或賣方時，無法得知誰和誰成交。
+        期貨商代號 999 結尾、名稱帶「自營」的是期貨商自營；
+        其餘不能視為期貨商自己的部位。
+        沒有鉅額交易的日子沒有資料。
+
+        :param option_id (str): 選擇權代號("TXO")，不帶時回傳當日全部商品
+        :param date (str): 日期("2026-12-24")
+        :param timeout (int): timeout seconds, default None
+
+        :return: 選擇權鉅額交易買賣日報表 TaiwanOptionBlockTradingDailyReport
+        :rtype pd.DataFrame
+        :rtype column date (str): 交易日期 Trading date
+        :rtype column option_id (str): 選擇權代碼 Product code
+        :rtype column contract_date (str): 契約月份("202701") Contract month
+        :rtype column strike_price (float): 履約價 Strike price
+        :rtype column call_put (str): 買賣權，call 買權、put 賣權 Call or put
+        :rtype column price (float): 成交價 Trade price
+        :rtype column dealer_code (str): 期貨商代號("F002000") Dealer code
+        :rtype column dealer_name (str): 期貨商名稱 Dealer name
+        :rtype column buy (int): 買進口數 Buy volume (contracts)
+        :rtype column sell (int): 賣出口數 Sell volume (contracts)
+        :rtype column trading_session (str): 交易時段，
+            position 一般時段、after_market 盤後時段
+            Trading session (position: regular, after_market: after-hours)
+        """
+        option_block_trading_daily_report = self.get_data(
+            dataset=Dataset.TaiwanOptionBlockTradingDailyReport,
+            data_id=option_id,
+            start_date=date,
+            timeout=timeout,
+        )
+        return option_block_trading_daily_report
+
     def taiwan_option_final_settlement_price(
         self,
         option_id: str = "",

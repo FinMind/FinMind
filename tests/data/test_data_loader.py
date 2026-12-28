@@ -2260,6 +2260,129 @@ def test_taiwan_gold_spot_price_mock(stock_id, rows):
     assert data.to_dict("records") == rows
 
 
+OPTION_BLOCK_TRADING_DAILY_REPORT_ROWS = [
+    {
+        "date": "2026-12-24",
+        "option_id": "TXO",
+        "contract_date": "202701",
+        "strike_price": 39300.0,
+        "call_put": "call",
+        "price": 965.0,
+        "dealer_code": "F002000",
+        "dealer_name": "永豐期貨",
+        "buy": 433,
+        "sell": 0,
+        "trading_session": "position",
+    },
+    {
+        "date": "2026-12-24",
+        "option_id": "TXO",
+        "contract_date": "202701",
+        "strike_price": 39500.0,
+        "call_put": "call",
+        "price": 885.0,
+        "dealer_code": "F002000",
+        "dealer_name": "永豐期貨",
+        "buy": 0,
+        "sell": 436,
+        "trading_session": "position",
+    },
+    {
+        "date": "2026-12-24",
+        "option_id": "TXO",
+        "contract_date": "202701",
+        "strike_price": 39300.0,
+        "call_put": "call",
+        "price": 965.0,
+        "dealer_code": "F034999",
+        "dealer_name": "澳帝華期貨自營",
+        "buy": 0,
+        "sell": 433,
+        "trading_session": "position",
+    },
+    {
+        "date": "2026-12-24",
+        "option_id": "TXO",
+        "contract_date": "202701",
+        "strike_price": 39500.0,
+        "call_put": "call",
+        "price": 885.0,
+        "dealer_code": "F034999",
+        "dealer_name": "澳帝華期貨自營",
+        "buy": 436,
+        "sell": 0,
+        "trading_session": "position",
+    },
+]
+
+
+def _call_with_mock_response(method_name, rows, **kwargs):
+    # mock HTTP 回應, 不打真 FinMind API
+    response = mock.Mock()
+    response.json.return_value = {"msg": "success", "status": 200, "data": rows}
+    loader = DataLoader()
+    with mock.patch(
+        "FinMind.data.finmind_api.request_get", return_value=response
+    ) as request_get:
+        data = getattr(loader, method_name)(**kwargs)
+    request_get.assert_called_once()
+    return data, request_get.call_args
+
+
+@pytest.mark.parametrize("option_id", ["TXO", ""])
+def test_taiwan_option_block_trading_daily_report_mock(option_id):
+    data, call_args = _call_with_mock_response(
+        "taiwan_option_block_trading_daily_report",
+        OPTION_BLOCK_TRADING_DAILY_REPORT_ROWS,
+        option_id=option_id,
+        date="2026-12-24",
+        timeout=30,
+    )
+    params = call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanOptionBlockTradingDailyReport"
+    assert params["data_id"] == option_id
+    assert params["start_date"] == "2026-12-24"
+    # 單次只回一天, 不送結束日期
+    assert params["end_date"] == ""
+    assert call_args.kwargs["timeout"] == 30
+    assert_data(
+        data,
+        [
+            "date",
+            "option_id",
+            "contract_date",
+            "strike_price",
+            "call_put",
+            "price",
+            "dealer_code",
+            "dealer_name",
+            "buy",
+            "sell",
+            "trading_session",
+        ],
+    )
+    assert data.to_dict("records") == OPTION_BLOCK_TRADING_DAILY_REPORT_ROWS
+
+
+@pytest.mark.parametrize("futures_id", ["TX", ""])
+def test_taiwan_futures_block_trading_daily_report_mock(futures_id):
+    # 只驗證送出的參數; 沒有資料的日子回傳空 DataFrame
+    data, call_args = _call_with_mock_response(
+        "taiwan_futures_block_trading_daily_report",
+        [],
+        futures_id=futures_id,
+        date="2026-12-24",
+        timeout=30,
+    )
+    params = call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanFuturesBlockTradingDailyReport"
+    assert params["data_id"] == futures_id
+    assert params["start_date"] == "2026-12-24"
+    assert params["end_date"] == ""
+    assert call_args.kwargs["timeout"] == 30
+    assert data.empty
+
+
 def test_taiwan_stock_loan_collateral_balance(data_loader):
     df = data_loader.taiwan_stock_loan_collateral_balance(
         stock_id="2330",
