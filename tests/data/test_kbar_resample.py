@@ -514,7 +514,8 @@ def test_resample_categorical_group_column_no_phantom_bars():
     assert result["volume"].sum() == 30
 
 
-def test_resample_volume_sum_not_overflow_small_int_dtype():
+@pytest.mark.parametrize("dtype", ["int16", "Int16"])
+def test_resample_volume_sum_not_overflow_small_int_dtype(dtype):
     df = pd.DataFrame(
         {
             "date": ["2026-11-27"] * 2,
@@ -524,7 +525,7 @@ def test_resample_volume_sum_not_overflow_small_int_dtype():
             "high": [1.0, 1.0],
             "low": [1.0, 1.0],
             "close": [1.0, 1.0],
-            "volume": np.array([20000, 20000], dtype="int16"),
+            "volume": pd.Series([20000, 20000], dtype=dtype),
         }
     )
     result = resample_kbar(df, 5)
