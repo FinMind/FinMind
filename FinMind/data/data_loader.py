@@ -2588,6 +2588,10 @@ class DataLoader(FinMindApi):
         :rtype column date (str): 日期
         :rtype column stock_id (str): 股票代碼
         :rtype column stock_name (str): 股票名稱
+        :rtype column market (str): 市場別("twse", "tpex")
+        :rtype column reason (str): 下市原因
+        :rtype column transfer_date (str): 轉市場日
+        :rtype column date_source (str): 下市日來源("official", "estimated")
         """
         taiwan_stock_delisting = self.get_data(
             dataset=Dataset.TaiwanStockDelisting,

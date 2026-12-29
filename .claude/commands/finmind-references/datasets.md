@@ -117,7 +117,7 @@ For point-in-time research or backtests, do not join these datasets to market da
 | TaiwanStockMonthRevenue | 月營收 | Free(w/ data_id) | date, stock_id, country, revenue, revenue_month, revenue_year, create_time |
 | TaiwanStockCapitalReductionReferencePrice | 減資恢復買賣參考價 | Free | date, stock_id, PostReductionReferencePrice, ReasonforCapitalReduction |
 | TaiwanStockMarketValue | 股價市值 | Backer | date, stock_id, market_value |
-| TaiwanStockDelisting | 下市櫃 | Free | date, stock_id, stock_name |
+| TaiwanStockDelisting | 下市櫃 | Free | date, stock_id, stock_name, market, reason, transfer_date, date_source |
 | TaiwanStockMarketValueWeight | 市值比重 | Backer | rank, stock_id, stock_name, weight_per, date, type |
 | TaiwanStockSplitPrice | 分割後參考價 | Free | date, stock_id, type, before_price, after_price |
 | TaiwanStockParValueChange | 變更面額恢復買賣參考價 | Free | date, stock_id, stock_name, before_close, after_ref_close |

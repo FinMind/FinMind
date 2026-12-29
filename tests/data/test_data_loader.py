@@ -1274,6 +1274,10 @@ def test_taiwan_stock_delisting(data_loader):
             "date",
             "stock_id",
             "stock_name",
+            "market",
+            "reason",
+            "transfer_date",
+            "date_source",
         ],
     )
 
