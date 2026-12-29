@@ -2199,6 +2199,88 @@ def test_taiwan_stock_after_hours_fixed_price_trading(data_loader):
     assert (df["market"] == "twse").all()
 
 
+INDUSTRY_CATEGORY_HISTORY_ROWS = [
+    {
+        "stock_id": "2340",
+        "seq": 0,
+        "stock_name": "台亞",
+        "type": "twse",
+        "industry_category": "光電業",
+        "start_date": "2016-01-26",
+        "end_date": "2022-02-20",
+    },
+    {
+        "stock_id": "2340",
+        "seq": 1,
+        "stock_name": "台亞",
+        "type": "twse",
+        "industry_category": "半導體業",
+        "start_date": "2023-12-03",
+        "end_date": "2026-12-29",
+    },
+    {
+        "stock_id": "9930",
+        "seq": 0,
+        "stock_name": "中聯資源",
+        "type": "twse",
+        "industry_category": "其他業",
+        "start_date": "2016-01-26",
+        "end_date": "2022-02-20",
+    },
+    {
+        "stock_id": "9930",
+        "seq": 1,
+        "stock_name": "中聯資源",
+        "type": "twse",
+        "industry_category": "綠能環保",
+        "start_date": "2023-12-03",
+        "end_date": "2026-12-29",
+    },
+]
+
+
+@pytest.mark.parametrize(
+    "stock_id, rows",
+    [
+        ("2340", INDUSTRY_CATEGORY_HISTORY_ROWS[:2]),
+        ("", INDUSTRY_CATEGORY_HISTORY_ROWS),
+    ],
+)
+def test_taiwan_stock_industry_category_history_mock(stock_id, rows):
+    # mock HTTP 回應, 不打真 FinMind API
+    response = mock.Mock()
+    response.json.return_value = {"msg": "success", "status": 200, "data": rows}
+    loader = DataLoader()
+    with mock.patch(
+        "FinMind.data.finmind_api.request_get", return_value=response
+    ) as request_get:
+        data = loader.taiwan_stock_industry_category_history(
+            stock_id=stock_id,
+            timeout=30,
+        )
+    request_get.assert_called_once()
+    params = request_get.call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanStockIndustryCategoryHistory"
+    assert params["data_id"] == stock_id
+    # 本表沒有日期篩選, 不帶 start_date / end_date
+    assert not params.get("start_date")
+    assert not params.get("end_date")
+    assert request_get.call_args.kwargs["timeout"] == 30
+    assert_data(
+        data,
+        [
+            "stock_id",
+            "seq",
+            "stock_name",
+            "type",
+            "industry_category",
+            "start_date",
+            "end_date",
+        ],
+    )
+    assert data.to_dict("records") == rows
+
+
 GOLD_SPOT_PRICE_ROWS = [
     {
         "date": "2026-12-15",

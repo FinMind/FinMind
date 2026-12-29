@@ -42,6 +42,42 @@ class DataLoader(FinMindApi):
         )
         return stock_info
 
+    def taiwan_stock_industry_category_history(
+        self,
+        stock_id: str = "",
+        timeout: int = None,
+        stock_id_list: typing.List[str] = None,
+    ) -> pd.DataFrame:
+        """get 產業類別歷程（每檔股票在哪段期間屬於哪個產業別）
+        :param stock_id (str): 股票代號("2340")，不帶時回傳全部股票
+        :param timeout (int): timeout seconds, default None
+        :param stock_id_list (List[str]): 多檔股票代號，非同步批次下載
+
+        資料區間：上市、上櫃 2016-01-26 起，興櫃 2018-07-19 起；
+        本表沒有日期篩選，不需要 start_date。
+        start_date、end_date 是該段第一次、最後一次觀察到的日期，
+        實際變更日落在「上一段 end_date 之後、這一段 start_date
+        之前（含）」；每檔最後一段的 end_date 為最新觀察日，即現行分類。
+        資料來源：證交所 ISIN 一覽表（歷史時點取自網頁封存）。
+
+        :return: 產業類別歷程 TaiwanStockIndustryCategoryHistory
+        :rtype pd.DataFrame
+        :rtype column stock_id (str): 股票代碼
+        :rtype column seq (int): 期間序號（0 起，依時間排序）
+        :rtype column stock_name (str): 股票名稱（該段最後一次觀察到的名稱）
+        :rtype column type (str): 市場別("twse", "tpex", "emerging")
+        :rtype column industry_category (str): 產業別（官方原文）
+        :rtype column start_date (str): 該段第一次觀察到的日期
+        :rtype column end_date (str): 該段最後一次觀察到的日期
+        """
+        industry_category_history = self.get_data(
+            dataset=Dataset.TaiwanStockIndustryCategoryHistory,
+            data_id=stock_id,
+            timeout=timeout,
+            data_id_list=stock_id_list,
+        )
+        return industry_category_history
+
     def taiwan_stock_info_with_warrant(
         self, timeout: int = None
     ) -> pd.DataFrame:
