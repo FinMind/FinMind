@@ -40,6 +40,7 @@ class Dataset(str, Enum):
     USStockPrice = "USStockPrice"
     TaiwanStockDividendResult = "TaiwanStockDividendResult"
     TaiwanStockInfo = "TaiwanStockInfo"
+    TaiwanStockIndustryCategoryHistory = "TaiwanStockIndustryCategoryHistory"
     TaiwanStockInfoWithWarrant = "TaiwanStockInfoWithWarrant"
     TaiwanStockActiveETFInfo = "TaiwanStockActiveETFInfo"
     TaiwanStockSecuritiesLending = "TaiwanStockSecuritiesLending"

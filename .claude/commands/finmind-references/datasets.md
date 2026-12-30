@@ -4,7 +4,7 @@ Complete dataset list with column details, tier requirements, and parameter spec
 
 ## Table of Contents
 
-- [Taiwan Market - Technical (21 datasets)](#taiwan-market---technical)
+- [Taiwan Market - Technical (22 datasets)](#taiwan-market---technical)
 - [Taiwan Market - Chip / Institutional (24 datasets)](#taiwan-market---chip--institutional)
 - [Taiwan Market - Fundamental (13 datasets)](#taiwan-market---fundamental)
 - [Taiwan Market - Derivative (22 datasets)](#taiwan-market---derivative)
@@ -54,6 +54,7 @@ For point-in-time research or backtests, do not join these datasets to market da
 | Dataset | Description | Tier | Params | Key Columns |
 |---------|------------|------|--------|-------------|
 | TaiwanStockInfo | 台股總覽 | Free | dataset only | industry_category, stock_id, stock_name, type, date |
+| TaiwanStockIndustryCategoryHistory | 產業類別歷程（2016-01-26~now，興櫃 2018-07-19~now；變更日落在上一段 end_date 之後、本段 start_date 之前（含）；最後一段＝現行分類） | Free | data_id (optional, omit for all stocks; no date filter) | stock_id, seq, stock_name, type, industry_category, start_date, end_date |
 | TaiwanStockInfoWithWarrant | 台股總覽含權證 | Free | dataset only | industry_category, stock_id, stock_name, type, date |
 | TaiwanStockInfoWithWarrantSummary | 台股權證標的對照表 | Sponsor | data_id, start_date | stock_id, date, close, target_stock_id, target_close, type, exercise_ratio, fulfillment_price |
 | TaiwanStockTradingDate | 台股交易日 | Free | dataset only | date |
