@@ -143,7 +143,7 @@ For point-in-time research or backtests, do not join these datasets to market da
 | TaiwanOptionOpenInterestLargeTraders | 選擇權大額交易人未沖銷 | Backer | name, option_id, put_call, buy/sell_top5/10_trader_open_interest, date |
 | TaiwanFuturesSpreadTrading | 期貨價差行情 | Backer | date, futures_id, contract_date, open, max, min, close |
 | TaiwanFuturesBlockTradingDailyReport | 期貨鉅額交易買賣日報表（2026-12-24~now；single day，只帶 start_date，data_id 可省略；每列為一家期貨商在一個契約、一個價位的合計，非逐筆成交；代號 999 結尾、名稱帶「自營」為期貨商自營，其餘不能視為期貨商自己的部位；沒有鉅額交易的日子沒有資料） | Backer | date, futures_id, contract_date, price, dealer_code, dealer_name, buy, sell, trading_session |
-| TaiwanOptionBlockTradingDailyReport | 選擇權鉅額交易買賣日報表（2026-12-24~now；single day，只帶 start_date，data_id 可省略；每列為一家期貨商在一個契約、一個價位的合計，非逐筆成交；代號 999 結尾、名稱帶「自營」為期貨商自營，其餘不能視為期貨商自己的部位；沒有鉅額交易的日子沒有資料） | Backer | date, option_id, contract_date, strike_price, call_put, price, dealer_code, dealer_name, buy, sell, trading_session |
+| TaiwanOptionBlockTradingDailyReport | 選擇權鉅額交易買賣日報表（2026-12-24~now；single day，只帶 start_date，data_id 可省略；每列為一家期貨商在一個契約、一個價位的合計，非逐筆成交；代號 999 結尾、名稱帶「自營」為期貨商自營，其餘不能視為期貨商自己的部位；沒有鉅額交易的日子沒有資料；週選沿用原始報表寫法，如 TX5／202612＝TXO／202612W5，TX1~TX5↔W1~W5、TXU/TXV/TXX/TXY/TXZ↔F1~F5，查週選 data_id 帶 TX5 等，TXO 只回月選） | Backer | date, option_id, contract_date, strike_price, call_put, price, dealer_code, dealer_name, buy, sell, trading_session |
 | TaiwanFuturesFinalSettlementPrice | 期貨最後結算價 | Backer | date, contract_month, futures_id, settlement_price |
 | TaiwanOptionFinalSettlementPrice | 選擇權最後結算價 | Backer | date, contract_month, option_id, settlement_price |
 | TaiwanOptionVix | 臺指選擇權波動率指數 | Backer | date, time, vix |

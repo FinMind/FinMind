@@ -2174,8 +2174,13 @@ class DataLoader(FinMindApi):
         期貨商代號 999 結尾、名稱帶「自營」的是期貨商自營；
         其餘不能視為期貨商自己的部位。
         沒有鉅額交易的日子沒有資料。
+        週選擇權沿用期交所原始報表寫法：option_id 為週選代碼、
+        contract_date 只有年月，如 TX5／202612 即 TXO／202612W5；
+        TX1~TX5（週三到期）對應 TXO+W1~W5，
+        TXU/TXV/TXX/TXY/TXZ（週五到期）對應 TXO+F1~F5。
 
-        :param option_id (str): 選擇權代號("TXO")，不帶時回傳當日全部商品
+        :param option_id (str): 選擇權代號("TXO")，週選擇權用週選代碼("TX5")，
+            不帶時回傳當日全部商品
         :param date (str): 日期("2026-12-24")
         :param timeout (int): timeout seconds, default None
 
