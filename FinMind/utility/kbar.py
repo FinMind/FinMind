@@ -240,7 +240,7 @@ def resample_kbar(
             continue
         if pd.api.types.is_integer_dtype(dtype) and len(result):
             # 加總後的 volume 超出原整數型別範圍時保留較寬的型別, 避免溢位
-            info = np.iinfo(dtype)
+            info = np.iinfo(getattr(dtype, "numpy_dtype", dtype))
             values = result[column]
             if values.min() < info.min or values.max() > info.max:
                 continue
