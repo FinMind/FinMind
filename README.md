@@ -50,7 +50,7 @@ pip install FinMind
 * 基本面 : 綜合損益表、現金流量表、資產負債表、股利政策表、除權除息結果表、月營收。
 * 籌碼面 : 外資持股、股權分散表、融資融券、三大法人買賣、借券成交明細。
 * 消息面 : 台股相關新聞。
-* 衍生性商品 : 期貨、選擇權 daily data、即時報價、交易明細，選擇權、期貨三大法人買賣，期貨各卷商每日交易、選擇權各卷商每日交易。
+* 衍生性商品 : 期貨、選擇權 daily data、即時報價、交易明細，選擇權、期貨三大法人買賣，期貨各券商每日交易、選擇權各券商每日交易。
 * 國際市場 : 美股股價 daily、minute、美國債券殖利率、貨幣發行量(美國)、黃金價格、原油價格、G8 央行利率、G8 匯率、
 
 資料每天更新。你不需收集資料，就可進行分析。
@@ -93,7 +93,7 @@ without having to collect the data by yourself.
 
 - **台股即時資料**：依臺灣證券交易所規定，使用台股即時資料（`taiwan_stock_tick_snapshot`）須於 **2027-01-31** 前在[會員中心](https://finmindtrade.com/analysis/#/account/user)填寫姓名、電話、地址。2027-01-31 前未填寫仍可使用，API 回應會附 `profile_notice` 提醒；2027-01-31 起未填寫者將無法取得台股即時資料（HTTP 403）。資料用途請見[隱私權政策](https://finmind.github.io/PrivacyPolicy/#realtime-profile)。
 - **台股即時報價 snapshot**：依臺灣證券交易所規範，自 2027-02-01 起，台股即時報價 snapshot 每次請求最多 50 檔，且不再支援不帶 data_id 一次取得全部股票，請改為分批帶入 data_id（每次最多 50 檔）。
-- **券商分點類資料**（台股分點、權證分點、當日卷商分點統計、鉅額交易買賣日報表）：任何方案（包含 Sponsor Pro）皆僅限用戶自行使用，不得以任何形式再傳輸或提供予第三人。
+- **券商分點類資料**（台股分點、權證分點、當日券商分點統計、鉅額交易買賣日報表）：任何方案（包含 Sponsor Pro）皆僅限用戶自行使用，不得以任何形式再傳輸或提供予第三人。
 - 詳見[免責聲明與資料授權](https://finmind.github.io/Disclaimer/)。
 
 Source: Taiwan Stock Exchange (TWSE), Taipei Exchange (TPEx) | This information is processed and provided by 芬麥數據股份有限公司 (FinMind)
