@@ -2107,6 +2107,96 @@ def test_taiwan_futures_spread_trading(data_loader):
     )
 
 
+FUTURES_BASIS_ROWS = [
+    {
+        "date": "2026-12-30",
+        "futures_id": "TX",
+        "contract_date": "202701",
+        "underlying_id": "TAIEX",
+        "underlying_price": 39075.91,
+        "settlement_price": 39190.0,
+        "basis": -114.09,
+        "basis_per": -0.292,
+    },
+    {
+        "date": "2026-12-30",
+        "futures_id": "MTX",
+        "contract_date": "202701",
+        "underlying_id": "TAIEX",
+        "underlying_price": 39075.91,
+        "settlement_price": 39190.0,
+        "basis": -114.09,
+        "basis_per": -0.292,
+    },
+]
+
+
+@pytest.mark.parametrize(
+    "futures_id, end_date, rows",
+    [
+        ("TX", "2026-12-30", FUTURES_BASIS_ROWS[:1]),
+        # 不帶代號: 只帶 start_date, 回傳單日全部期貨
+        ("", "", FUTURES_BASIS_ROWS),
+    ],
+)
+def test_taiwan_futures_basis_mock(futures_id, end_date, rows):
+    # mock HTTP 回應, 不打真 FinMind API
+    response = mock.Mock()
+    response.json.return_value = {"msg": "success", "status": 200, "data": rows}
+    loader = DataLoader()
+    with mock.patch(
+        "FinMind.data.finmind_api.request_get", return_value=response
+    ) as request_get:
+        data = loader.taiwan_futures_basis(
+            futures_id=futures_id,
+            start_date="2026-12-30",
+            end_date=end_date,
+            timeout=30,
+        )
+    request_get.assert_called_once()
+    params = request_get.call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanFuturesBasis"
+    assert params["data_id"] == futures_id
+    assert params["start_date"] == "2026-12-30"
+    assert params["end_date"] == end_date
+    assert request_get.call_args.kwargs["timeout"] == 30
+    assert_data(
+        data,
+        [
+            "date",
+            "futures_id",
+            "contract_date",
+            "underlying_id",
+            "underlying_price",
+            "settlement_price",
+            "basis",
+            "basis_per",
+        ],
+    )
+    assert data.to_dict("records") == rows
+
+
+def test_taiwan_futures_basis_id_list_mock():
+    # 多個期貨代號走非同步批次下載, 參數需原樣傳入 get_data
+    loader = DataLoader()
+    with mock.patch.object(loader, "get_data") as get_data:
+        loader.taiwan_futures_basis(
+            start_date="2026-12-30",
+            end_date="2026-12-30",
+            use_async=True,
+            futures_id_list=["TX", "CDF"],
+        )
+    get_data.assert_called_once_with(
+        dataset="TaiwanFuturesBasis",
+        data_id="",
+        start_date="2026-12-30",
+        end_date="2026-12-30",
+        timeout=None,
+        use_async=True,
+        data_id_list=["TX", "CDF"],
+    )
+
+
 def test_taiwan_futures_spread_tick(data_loader):
     df = data_loader.taiwan_futures_spread_tick(
         futures_id="CAF",

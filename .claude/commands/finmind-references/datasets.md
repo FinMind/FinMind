@@ -7,7 +7,7 @@ Complete dataset list with column details, tier requirements, and parameter spec
 - [Taiwan Market - Technical (22 datasets)](#taiwan-market---technical)
 - [Taiwan Market - Chip / Institutional (24 datasets)](#taiwan-market---chip--institutional)
 - [Taiwan Market - Fundamental (13 datasets)](#taiwan-market---fundamental)
-- [Taiwan Market - Derivative (22 datasets)](#taiwan-market---derivative)
+- [Taiwan Market - Derivative (23 datasets)](#taiwan-market---derivative)
 - [Taiwan Market - Real-Time (4 datasets, Sponsor)](#taiwan-market---real-time)
 - [Taiwan Market - Convertible Bond (6 datasets)](#taiwan-market---convertible-bond)
 - [Taiwan Market - Others (4 datasets)](#taiwan-market---others)
@@ -143,6 +143,7 @@ For point-in-time research or backtests, do not join these datasets to market da
 | TaiwanFuturesOpenInterestLargeTraders | 期貨大額交易人未沖銷 | Backer | name, futures_id, buy/sell_top5/10_trader_open_interest, date |
 | TaiwanOptionOpenInterestLargeTraders | 選擇權大額交易人未沖銷 | Backer | name, option_id, put_call, buy/sell_top5/10_trader_open_interest, date |
 | TaiwanFuturesSpreadTrading | 期貨價差行情 | Backer | date, futures_id, contract_date, open, max, min, close |
+| TaiwanFuturesBasis | 期貨標的價與基差（1999-01-05~now；basis＝標的收盤價 − 期貨結算價，期貨高於現貨時為負；basis_per 單位 %；到期日用最後結算價；省略 data_id 只回 start_date 單日全部期貨；不含調整契約、價差組合、夜盤、國外指數／匯率／商品期貨） | Backer | date, futures_id, contract_date, underlying_id, underlying_price, settlement_price, basis, basis_per |
 | TaiwanFuturesBlockTradingDailyReport | 期貨鉅額交易買賣日報表（2026-12-24~now；single day，只帶 start_date，data_id 可省略；每列為一家期貨商在一個契約、一個價位的合計，非逐筆成交；代號 999 結尾、名稱帶「自營」為期貨商自營，其餘不能視為期貨商自己的部位；沒有鉅額交易的日子沒有資料） | Backer | date, futures_id, contract_date, price, dealer_code, dealer_name, buy, sell, trading_session |
 | TaiwanOptionBlockTradingDailyReport | 選擇權鉅額交易買賣日報表（2026-12-24~now；single day，只帶 start_date，data_id 可省略；每列為一家期貨商在一個契約、一個價位的合計，非逐筆成交；代號 999 結尾、名稱帶「自營」為期貨商自營，其餘不能視為期貨商自己的部位；沒有鉅額交易的日子沒有資料） | Backer | date, option_id, contract_date, strike_price, call_put, price, dealer_code, dealer_name, buy, sell, trading_session |
 | TaiwanFuturesFinalSettlementPrice | 期貨最後結算價 | Backer | date, contract_month, futures_id, settlement_price |
