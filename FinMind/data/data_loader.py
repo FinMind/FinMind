@@ -1524,10 +1524,10 @@ class DataLoader(FinMindApi):
         :rtype column settlement_price (float): 結算價
         :rtype column open_interest (int): 未沖銷契約量
         :rtype column trading_session (str): 交易時段
-        :rtype column best_bid (float): 最後最佳買價，0 代表該時段收盤時沒有報價，
-            價差合約可能為負數
-        :rtype column best_ask (float): 最後最佳賣價，0 代表該時段收盤時沒有報價，
-            價差合約可能為負數
+        :rtype column best_bid (float): 最後最佳買價，0 代表該時段收盤時沒有報價；
+            價差合約的報價可能為負數或 0
+        :rtype column best_ask (float): 最後最佳賣價，0 代表該時段收盤時沒有報價；
+            價差合約的報價可能為負數或 0
         """
         futures_daily = self.get_data(
             dataset=Dataset.TaiwanFuturesDaily,
