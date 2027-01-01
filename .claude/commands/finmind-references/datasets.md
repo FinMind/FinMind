@@ -129,8 +129,8 @@ For point-in-time research or backtests, do not join these datasets to market da
 | Dataset | Description | Tier | Key Columns |
 |---------|------------|------|-------------|
 | TaiwanFutOptDailyInfo | 期貨選擇權總覽 | Free | code, type, name |
-| TaiwanFuturesDaily | 期貨日成交 | Free(w/ data_id) | date, futures_id, contract_date, open, max, min, close, volume, settlement_price, open_interest |
-| TaiwanOptionDaily | 選擇權日成交 | Free(w/ data_id) | date, option_id, contract_date, strike_price, call_put, open, max, min, close, volume |
+| TaiwanFuturesDaily | 期貨日成交 | Free(w/ data_id) | date, futures_id, contract_date, open, max, min, close, volume, settlement_price, open_interest, best_bid, best_ask |
+| TaiwanOptionDaily | 選擇權日成交 | Free(w/ data_id) | date, option_id, contract_date, strike_price, call_put, open, max, min, close, volume, best_bid, best_ask |
 | TaiwanFuturesTick | 期貨交易明細 | Backer | contract_date, date, futures_id, price, volume |
 | TaiwanFuturesKBar | 期貨分K | Sponsor | data_id (futures_id), start_date (single day) | date, futures_id, contract_date, minute, open, high, low, close, volume |
 | TaiwanOptionTIck | 選擇權交易明細 | Backer | ExercisePrice, PutCall, contract_date, date, option_id, price, volume |
