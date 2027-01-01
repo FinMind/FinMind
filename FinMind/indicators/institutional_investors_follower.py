@@ -16,9 +16,12 @@ def add_institutional_investors_follower(
     url: "https://www.finlab.tw/%E8%85%A6%E5%8A%9B%E6%BF%80%E7%9B%AA%E7%9A%84%E5%A4%96%E8%B3%87%E7%AD%96%E7%95%A5%EF%BC%81/"
     summary:
         策略概念: 法人大量買超會導致股價上漲, 賣超反之
-        策略規則:
-            三大法人連續 n 天買超, 且股票沒漲, 則跟隨買入
-            反之, 三大法人連續 n 天賣超, 且股票沒跌, 則跟隨賣出
+        指標數值:
+             1: 三大法人買賣超, 與前 n 天相比異常偏高(大量買超)
+            -1: 三大法人買賣超, 與前 n 天相比異常偏低(大量賣超)
+             0: 無異常
+            (異常: 與前 n 天平均的差距, 超過 3 倍標準差)
+        跟隨法人: 等於 1 時買入, 等於 -1 時賣出
     """
     stock_price = stock_price.sort_values("date")
     institutional_investors_buy_sell = getattr(

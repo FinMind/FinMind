@@ -20,11 +20,13 @@ class Indicators(str, Enum):
     """
     InstitutionalInvestorsFollower = "InstitutionalInvestorsFollower"
     """
-        the formula of InstitutionalInvestorsFollower is n_days,
-        if InstitutionalInvestors over buy n days,
-        but the stock has not risen,
-        so we will follow up and buy,
-        defalt 10
+        the formula of InstitutionalInvestorsFollower is n_days, defalt 10
+
+        Indicators
+            1 means abnormally large over buy compared with the previous n days,
+            -1 means abnormally large over sell compared with the previous n days
+
+        To follow institutional investors, buy on 1 and sell on -1
     """
     KDGoldenDeathCrossOver = "KDGoldenDeathCrossOver"
     """
