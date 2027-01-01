@@ -13,8 +13,9 @@ class InstitutionalInvestorsFollower(Strategy):
     summary:
         策略概念: 法人大量買超會導致股價上漲, 賣超反之
         策略規則:
-            三大法人連續 n 天買超, 且股票沒漲, 則跟隨買入
-            反之, 三大法人連續 n 天賣超, 且股票沒跌, 則跟隨賣出
+            三大法人買賣超, 與前 n 天相比異常偏高(大量買超), 則跟隨買入
+            反之, 與前 n 天相比異常偏低(大量賣超), 則跟隨賣出
+            (異常: 與前 n 天平均的差距, 超過 3 倍標準差)
     """
 
     n_days = 10
@@ -52,8 +53,8 @@ class InstitutionalInvestorsFollower(Strategy):
             influence=0.35,
         )
         stock_price["signal"] = 0
-        stock_price.loc[stock_price["signal_info"] == -1, "signal"] = 1
-        stock_price.loc[stock_price["signal_info"] == 1, "signal"] = -1
+        stock_price.loc[stock_price["signal_info"] == 1, "signal"] = 1
+        stock_price.loc[stock_price["signal_info"] == -1, "signal"] = -1
         return stock_price
 
     def detect_Abnormal_Peak(

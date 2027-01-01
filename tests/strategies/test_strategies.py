@@ -757,13 +757,13 @@ def test_institutional_investors_follower(data_loader):
     )
     obj.simulate()
 
-    assert int(obj.final_stats.MeanProfit) == 1911
-    assert int(obj.final_stats.MaxLoss) == -16338
-    assert int(obj.final_stats.FinalProfit) == -9600
+    assert int(obj.final_stats.MeanProfit) == -1408
+    assert int(obj.final_stats.MaxLoss) == -2365
+    assert int(obj.final_stats.FinalProfit) == -2365
 
-    assert obj.final_stats["MeanProfitPer"] == 0.38
-    assert obj.final_stats["FinalProfitPer"] == -1.92
-    assert obj.final_stats["MaxLossPer"] == -3.27
+    assert obj.final_stats["MeanProfitPer"] == -0.28
+    assert obj.final_stats["FinalProfitPer"] == -0.47
+    assert obj.final_stats["MaxLossPer"] == -0.47
     # 驗證 RealizedProfit 數據
     # 最終的資金，減掉已實現獲利，應該跟初始資金相同
     last_status = obj.trade_detail[-1:].to_dict("records")[0]
@@ -909,13 +909,13 @@ def test_institutional_investors_follower_add_strategy(data_loader):
     obj.add_strategy(strategies.InstitutionalInvestorsFollower)
     obj.simulate()
 
-    assert int(obj.final_stats.MeanProfit) == 1911
-    assert int(obj.final_stats.MaxLoss) == -16338
-    assert int(obj.final_stats.FinalProfit) == -9600
+    assert int(obj.final_stats.MeanProfit) == -1408
+    assert int(obj.final_stats.MaxLoss) == -2365
+    assert int(obj.final_stats.FinalProfit) == -2365
 
-    assert obj.final_stats["MeanProfitPer"] == 0.38
-    assert obj.final_stats["FinalProfitPer"] == -1.92
-    assert obj.final_stats["MaxLossPer"] == -3.27
+    assert obj.final_stats["MeanProfitPer"] == -0.28
+    assert obj.final_stats["FinalProfitPer"] == -0.47
+    assert obj.final_stats["MaxLossPer"] == -0.47
     # 驗證 RealizedProfit 數據
     # 最終的資金，減掉已實現獲利，應該跟初始資金相同
     last_status = obj.trade_detail[-1:].to_dict("records")[0]
