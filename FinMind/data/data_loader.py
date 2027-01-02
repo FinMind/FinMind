@@ -3372,6 +3372,63 @@ class DataLoader(FinMindApi):
         )
         return taiwan_business_indicator
 
+    def taiwan_interest_rate(
+        self,
+        rate_type: str = "",
+        start_date: str = "",
+        end_date: str = "",
+        timeout: int = None,
+    ) -> pd.DataFrame:
+        """get 台灣利率（銀行定期存款、貨幣市場利率）
+        Taiwan Interest Rate (bank time deposit & money market rates)
+
+        資料來源：中央銀行。月資料，date 為資料月份最後一天，
+        次月才公布，回測時請使用前一個月的值。
+        資料區間 1987-05-31 ~ now（定期存款 2001-01-31 起）。
+
+        rate_type 利率種類與天期 tenor：
+        TimeDeposit 定期存款：1M, 3M, 6M, 9M, 1Y, 2Y, 3Y
+        InterbankCall 金融業拆款：ALL
+        CommercialPaperPrimary 商業本票（初級）：1-30D, 31-90D, 91-180D
+        CommercialPaperSecondary 商業本票（次級）：1-30D, 31-90D, 91-180D
+        NegotiableCDSecondary 可轉讓定期存單（次級）：1-90D, 91-180D
+        BankersAcceptanceSecondary 銀行承兌匯票（次級，最後一筆 2020-05）：
+        1-30D, 31-90D, 91-180D
+        TreasuryBillPrimary 國庫券（初級）：1-91D, 92-182D, 183-364D
+        TreasuryBillSecondary 國庫券（次級）：1-30D, 31-91D, 92-182D
+        BondRepoSecondary 公債附條件交易（次級）：1-30D, 31-90D, 91-180D
+
+        定期存款為月底牌告利率，金融業拆款為月平均。
+        定期存款的五大銀行名單於 2008-11 更換（彰化銀行改為土地銀行）。
+        沒有報價的月份沒有該列（不補 0）；
+        國庫券不是每月都有，不適合當連續序列。
+        第一銀行一年期固定利率定存常用於台股三因子模型，
+        商業本票（次級）1-30D 常用於選擇權評價。
+
+        :param rate_type (str): 利率種類("TimeDeposit")，不帶時回傳全部種類
+        :param start_date (str): 起始日期("2026-01-01")
+        :param end_date (str): 結束日期("2026-11-30")
+        :param timeout (int): timeout seconds, default None
+
+        :return: 台灣利率 TaiwanInterestRate
+        :rtype pd.DataFrame
+        :rtype column date (str): 日期（資料月份最後一天）
+        :rtype column rate_type (str): 利率種類
+        :rtype column institution (str): 機構（銀行名稱；市場利率為「市場」）
+        :rtype column tenor (str): 天期
+        :rtype column rate_method (str): 計息方式
+            （定期存款 fixed 固定／floating 機動；市場利率為空字串）
+        :rtype column annual_rate (float): 年利率（%）
+        """
+        taiwan_interest_rate = self.get_data(
+            dataset=Dataset.TaiwanInterestRate,
+            data_id=rate_type,
+            start_date=start_date,
+            end_date=end_date,
+            timeout=timeout,
+        )
+        return taiwan_interest_rate
+
     def taiwan_stock_disposition_securities_period(
         self,
         stock_id: str = "",

@@ -170,6 +170,7 @@ caveat in `.claude/commands/finmind-references/datasets.md`.
 | 美股股價 | `USStockPrice` |
 | 匯率 | `TaiwanExchangeRate` |
 | 央行利率 | `InterestRate` |
+| 台灣利率（銀行定存、拆款、商業本票等） | `TaiwanInterestRate` |
 | 黃金價格 | `GoldPrice` |
 | 原油價格 | `CrudeOilPrices` |
 | 美國國債殖利率 | `GovernmentBondsYield` |

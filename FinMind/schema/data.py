@@ -128,6 +128,7 @@ class Dataset(str, Enum):
     )
     TaiwanStockMarketValueWeight = "TaiwanStockMarketValueWeight"
     TaiwanBusinessIndicator = "TaiwanBusinessIndicator"
+    TaiwanInterestRate = "TaiwanInterestRate"
     TaiwanStockDispositionSecuritiesPeriod = (
         "TaiwanStockDispositionSecuritiesPeriod"
     )
