@@ -2159,6 +2159,64 @@ class DataLoader(FinMindApi):
         )
         return futures_spread_trading
 
+    def taiwan_futures_basis(
+        self,
+        futures_id: str = "",
+        start_date: str = "",
+        end_date: str = "",
+        timeout: int = None,
+        use_async: bool = False,
+        futures_id_list: typing.List[str] = None,
+    ) -> pd.DataFrame:
+        """get 期貨標的價與基差（Backer、Sponsor 會員可用）
+        Futures Underlying Price and Basis
+
+        基差 basis = 標的收盤價 − 期貨結算價，
+        基差率 basis_per = 基差 ÷ 標的收盤價 × 100（%）。
+        市場口語的「正價差」（期貨高於現貨）時，basis 為負。
+        現貨 13:30、期貨 13:45 收盤，基差包含這段時間的價格變動；
+        需要同一時點比較時，可用分 K 自行計算。
+        到期日的期貨結算價為最後結算價。
+
+        涵蓋 TX、MTX、TMF、TE、ZEF、TF、ZFF、GTF、XIF、
+        股票期貨（含 ETF）；不含調整契約（如 CD1）、價差組合、夜盤，
+        以及國外指數、匯率、商品期貨。
+        資料區間 1999-01-05 ~ now，各商品起始日不同：TX 1999-01-05；
+        TE、TF 2005-01-03；GTF、XIF 2007-10-08；股票期貨 2010-01-25；
+        其餘依商品上市日。
+        標的或期貨沒有價格的日子沒有該列。
+
+        :param futures_id (str): 期貨代號("TX")，
+            不帶時只回傳 start_date 單日的全部期貨
+        :param start_date (str): 起始日期("2026-12-01")
+        :param end_date (str): 結束日期("2026-12-31")
+        :param timeout (int): timeout seconds, default None
+        :param use_async (bool): 是否使用非同步批次下載, default False
+        :param futures_id_list (List[str]): 多個期貨代號，非同步批次下載
+
+        :return: 期貨標的價與基差 TaiwanFuturesBasis
+        :rtype pd.DataFrame
+        :rtype column date (str): 日期
+        :rtype column futures_id (str): 期貨代號
+        :rtype column contract_date (str): 契約月份("202701", "202701W1")
+        :rtype column underlying_id (str): 標的代號("TAIEX", "2330")
+        :rtype column underlying_price (float): 標的收盤價（點數或新台幣元）
+        :rtype column settlement_price (float): 期貨結算價（點數或新台幣元），
+            到期日為最後結算價
+        :rtype column basis (float): 基差，標的收盤價 − 期貨結算價
+        :rtype column basis_per (float): 基差率（%），基差 ÷ 標的收盤價 × 100
+        """
+        futures_basis = self.get_data(
+            dataset=Dataset.TaiwanFuturesBasis,
+            data_id=futures_id,
+            start_date=start_date,
+            end_date=end_date,
+            timeout=timeout,
+            use_async=use_async,
+            data_id_list=futures_id_list,
+        )
+        return futures_basis
+
     def taiwan_futures_block_trading_daily_report(
         self,
         futures_id: str = "",
