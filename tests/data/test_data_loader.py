@@ -1801,6 +1801,69 @@ def test_taiwan_business_indicator(data_loader):
     )
 
 
+INTEREST_RATE_ROWS = [
+    {
+        "date": "2026-11-30",
+        "rate_type": "TimeDeposit",
+        "institution": "第一銀行",
+        "tenor": "1Y",
+        "rate_method": "fixed",
+        "annual_rate": 1.7,
+    },
+    {
+        "date": "2026-11-30",
+        "rate_type": "InterbankCall",
+        "institution": "市場",
+        "tenor": "ALL",
+        "rate_method": "",
+        "annual_rate": 0.812,
+    },
+]
+
+
+@pytest.mark.parametrize(
+    "rate_type, rows",
+    [
+        ("TimeDeposit", INTEREST_RATE_ROWS[:1]),
+        # 不帶利率種類: 回傳日期區間內全部種類
+        ("", INTEREST_RATE_ROWS),
+    ],
+)
+def test_taiwan_interest_rate_mock(rate_type, rows):
+    # mock HTTP 回應, 不打真 FinMind API
+    response = mock.Mock()
+    response.json.return_value = {"msg": "success", "status": 200, "data": rows}
+    loader = DataLoader()
+    with mock.patch(
+        "FinMind.data.finmind_api.request_get", return_value=response
+    ) as request_get:
+        data = loader.taiwan_interest_rate(
+            rate_type=rate_type,
+            start_date="2026-11-01",
+            end_date="2026-11-30",
+            timeout=30,
+        )
+    request_get.assert_called_once()
+    params = request_get.call_args.kwargs["params"]
+    assert params["dataset"] == "TaiwanInterestRate"
+    assert params["data_id"] == rate_type
+    assert params["start_date"] == "2026-11-01"
+    assert params["end_date"] == "2026-11-30"
+    assert request_get.call_args.kwargs["timeout"] == 30
+    assert_data(
+        data,
+        [
+            "date",
+            "rate_type",
+            "institution",
+            "tenor",
+            "rate_method",
+            "annual_rate",
+        ],
+    )
+    assert data.to_dict("records") == rows
+
+
 def test_taiwan_stock_disposition_securities_period(data_loader):
     df = data_loader.taiwan_stock_disposition_securities_period(
         start_date="2025-01-01",
