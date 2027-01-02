@@ -80,8 +80,8 @@ For point-in-time research or backtests, do not join these datasets to market da
 
 | Dataset | Description | Tier | Key Columns |
 |---------|------------|------|-------------|
-| TaiwanStockMarginPurchaseShortSale | 融資融劵 | Free(w/ data_id) | date, stock_id, MarginPurchaseBuy/Sell/TodayBalance, ShortSaleBuy/Sell/TodayBalance |
-| TaiwanStockTotalMarginPurchaseShortSale | 整體市場融資融劵 | Free | TodayBalance, YesBalance, buy, date, name, Return, sell |
+| TaiwanStockMarginPurchaseShortSale | 融資融券 | Free(w/ data_id) | date, stock_id, MarginPurchaseBuy/Sell/TodayBalance, ShortSaleBuy/Sell/TodayBalance |
+| TaiwanStockTotalMarginPurchaseShortSale | 整體市場融資融券 | Free | TodayBalance, YesBalance, buy, date, name, Return, sell |
 | TaiwanStockTotalMarginPurchaseShortSaleTPEx | 上櫃整體市場融資融券 (2003-08-01~now；MarginPurchase/ShortSale 單位張、MarginPurchaseMoney 單位元) | Free | TodayBalance, YesBalance, buy, date, name, Return, sell |
 | TaiwanStockInstitutionalInvestorsBuySell | 三大法人買賣 | Free(w/ data_id) | date, stock_id, buy, name, sell |
 | TaiwanStockTotalInstitutionalInvestors | 整體三大法人 | Free | buy, date, name, sell |
@@ -96,7 +96,7 @@ For point-in-time research or backtests, do not join these datasets to market da
 | TaiwanStockWarrantTradingDailyReport | 權證分點資料 (special endpoint) | Sponsor | securities_trader, price, buy, sell, securities_trader_id, stock_id, date |
 | TaiwanstockGovernmentBankBuySell | 八大行庫買賣 | Sponsor | date, stock_id, buy_amount, sell_amount, buy, sell, bank_name |
 | TaiwanTotalExchangeMarginMaintenance | 大盤融資維持率 | Backer | date, TotalExchangeMarginMaintenance |
-| TaiwanStockTradingDailyReportSecIdAgg | 卷商分點統計 (2021-06-30~now, special endpoint) | Sponsor | securities_trader, securities_trader_id, stock_id, date, buy_volume, sell_volume, buy_price, sell_price |
+| TaiwanStockTradingDailyReportSecIdAgg | 券商分點統計 (2021-06-30~now, special endpoint) | Sponsor | securities_trader, securities_trader_id, stock_id, date, buy_volume, sell_volume, buy_price, sell_price |
 | TaiwanStockDispositionSecuritiesPeriod | 處置有價證券 | Backer | date, stock_id, stock_name, disposition_cnt, condition, measure, period_start, period_end |
 | TaiwanStockBlockTrade | 鉅額交易日成交資訊（逐筆，2005-04-04~now） | Sponsor | date, stock_id, trade_type, price, volume, trading_money |
 | TaiwanStockLoanCollateralBalance | 借貸款項擔保品餘額表（37 欄位，2006-10-02~now） | Sponsor | date, stock_id, market, Margin*, SecuritiesFirmLoan*, UnrestrictedLoan*, SecuritiesFinanceSecuredLoan*, SettlementMargin* (PreviousDayBalance/Buy/Sell/CashRedemption/Replacement/CurrentDayBalance/NextDayQuota) |
@@ -138,8 +138,8 @@ For point-in-time research or backtests, do not join these datasets to market da
 | TaiwanOptionInstitutionalInvestors | 選擇權三大法人 | Free(w/ data_id) | name, date, call_put, institutional_investors, long/short_deal_volume/amount |
 | TaiwanFuturesInstitutionalInvestorsAfterHours | 期貨夜盤三大法人 | Backer | futures_id, date, institutional_investors, long/short_deal_volume/amount |
 | TaiwanOptionInstitutionalInvestorsAfterHours | 選擇權夜盤三大法人 | Backer | option_id, date, call_put, institutional_investors, long/short_deal_volume/amount |
-| TaiwanFuturesDealerTradingVolumeDaily | 期貨各卷商每日交易 | Free | date, dealer_code, dealer_name, futures_id, volume |
-| TaiwanOptionDealerTradingVolumeDaily | 選擇權各卷商每日交易 | Free | date, dealer_code, dealer_name, option_id, volume |
+| TaiwanFuturesDealerTradingVolumeDaily | 期貨各券商每日交易 | Free | date, dealer_code, dealer_name, futures_id, volume |
+| TaiwanOptionDealerTradingVolumeDaily | 選擇權各券商每日交易 | Free | date, dealer_code, dealer_name, option_id, volume |
 | TaiwanFuturesOpenInterestLargeTraders | 期貨大額交易人未沖銷 | Backer | name, futures_id, buy/sell_top5/10_trader_open_interest, date |
 | TaiwanOptionOpenInterestLargeTraders | 選擇權大額交易人未沖銷 | Backer | name, option_id, put_call, buy/sell_top5/10_trader_open_interest, date |
 | TaiwanFuturesSpreadTrading | 期貨價差行情 | Backer | date, futures_id, contract_date, open, max, min, close |

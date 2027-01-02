@@ -660,13 +660,13 @@ class DataLoader(FinMindApi):
         use_async: bool = False,
         stock_id_list: typing.List[str] = None,
     ) -> pd.DataFrame:
-        """get 個股融資融劵表
+        """get 個股融資融券表
         :param stock_id (str): 股票代號("2330")
         :param start_date (str): 起始日期("2018-01-01")
         :param end_date (str): 結束日期("2021-03-06")
         :param timeout (int): timeout seconds, default None
 
-        :return: 個股融資融劵表 TaiwanStockMarginPurchaseShortSale
+        :return: 個股融資融券表 TaiwanStockMarginPurchaseShortSale
         :rtype pd.DataFrame
         :rtype column date (str): 日期
         :rtype column stock_id (str): 股票代碼
@@ -699,12 +699,12 @@ class DataLoader(FinMindApi):
     def taiwan_stock_margin_purchase_short_sale_total(
         self, start_date: str, end_date: str = "", timeout: int = None
     ) -> pd.DataFrame:
-        """get 整體市場融資融劵表
+        """get 整體市場融資融券表
         :param start_date (str): 起始日期("2018-01-01")
         :param end_date (str): 結束日期("2021-03-06")
         :param timeout (int): timeout seconds, default None
 
-        :return: 整體市場融資融劵表 TaiwanStockTotalMarginPurchaseShortSale
+        :return: 整體市場融資融券表 TaiwanStockTotalMarginPurchaseShortSale
         :rtype pd.DataFrame
         :rtype column TodayBalance (int): 今日餘額
         :rtype column YesBalance (int): 昨日餘額
@@ -2018,13 +2018,13 @@ class DataLoader(FinMindApi):
         use_async: bool = False,
         futures_id_list: typing.List[str] = None,
     ) -> pd.DataFrame:
-        """get 期貨各卷商每日交易
+        """get 期貨各券商每日交易
         :param futures_id: 期貨代號("TX")
         :param start_date (str): 起始日期("2018-01-01")
         :param end_date (str): 結束日期("2021-03-06")
         :param timeout (int): timeout seconds, default None
 
-        :return: 期貨各卷商每日交易 TaiwanFuturesDealerTradingVolumeDaily
+        :return: 期貨各券商每日交易 TaiwanFuturesDealerTradingVolumeDaily
         :rtype pd.DataFrame
         :rtype column date (str): 日期
         :rtype column dealer_code (str): 期貨商代碼
@@ -2053,13 +2053,13 @@ class DataLoader(FinMindApi):
         use_async: bool = False,
         option_id_list: typing.List[str] = None,
     ) -> pd.DataFrame:
-        """get 選擇權各卷商每日交易
+        """get 選擇權各券商每日交易
         :param option_id: 選擇權代號("TXO")
         :param start_date (str): 起始日期("2018-01-01")
         :param end_date (str): 結束日期("2021-03-06")
         :param timeout (int): timeout seconds, default None
 
-        :return: 選擇權各卷商每日交易 TaiwanOptionDealerTradingVolumeDaily
+        :return: 選擇權各券商每日交易 TaiwanOptionDealerTradingVolumeDaily
         :rtype pd.DataFrame
         :rtype column date (str): 日期
         :rtype column dealer_code (str): 期貨商代碼
@@ -3137,9 +3137,9 @@ class DataLoader(FinMindApi):
         use_async: bool = False,
         use_object: bool = False,
     ) -> pd.DataFrame:
-        """get 當日卷商分點表
+        """get 當日券商分點表
         :param stock_id (str): 股票代號("2330")
-        :param securities_trader_id (str): 卷商代號("1020")
+        :param securities_trader_id (str): 券商代號("1020")
         :param date (str): 日期("2018-01-01")
         :param timeout (int): timeout seconds, default None
         :param use_async (bool): 是否使用非同步下載, default False
@@ -3147,7 +3147,7 @@ class DataLoader(FinMindApi):
             設為 True 時忽略 stock_id, securities_trader_id, stock_id_list,
             securities_trader_id_list, use_async 參數, default False
 
-        :return: 當日卷商分點表 TaiwanStockTradingDailyReport
+        :return: 當日券商分點表 TaiwanStockTradingDailyReport
         :rtype pd.DataFrame
         :rtype column securities_trader (str): 券商名稱
         :rtype column price (float): 成交價
@@ -3197,9 +3197,9 @@ class DataLoader(FinMindApi):
         use_async: bool = False,
         use_object: bool = False,
     ) -> pd.DataFrame:
-        """get 當日權證卷商分點表
+        """get 當日權證券商分點表
         :param stock_id (str): 股票代號("2330")
-        :param securities_trader_id (str): 卷商代號("1020")
+        :param securities_trader_id (str): 券商代號("1020")
         :param date (str): 日期("2018-01-01")
         :param timeout (int): timeout seconds, default None
         :param use_async (bool): 是否使用非同步下載, default False
@@ -3207,7 +3207,7 @@ class DataLoader(FinMindApi):
             設為 True 時忽略 stock_id, securities_trader_id, stock_id_list,
             use_async 參數, default False
 
-        :return: 當日權證卷商分點表 TaiwanStockWarrantTradingDailyReport
+        :return: 當日權證券商分點表 TaiwanStockWarrantTradingDailyReport
         :rtype pd.DataFrame
         :rtype column securities_trader (str): 券商名稱
         :rtype column price (float): 成交價
@@ -3245,9 +3245,9 @@ class DataLoader(FinMindApi):
         timeout: int = None,
         use_object: bool = False,
     ) -> pd.DataFrame:
-        """get 當日卷商分點統計表
+        """get 當日券商分點統計表
         :param stock_id (str): 股票代號("2330")
-        :param securities_trader_id (str): 卷商代號("1020")
+        :param securities_trader_id (str): 券商代號("1020")
         :param start_date (str): 日期("2018-01-01")
         :param end_date (str): 日期("2018-01-02")
         :param timeout (int): timeout seconds, default None
@@ -3256,7 +3256,7 @@ class DataLoader(FinMindApi):
             忽略 stock_id, securities_trader_id, end_date 參數 (限 sponsorpro),
             default False
 
-        :return: 當日卷商分點統計表 TaiwanStockTradingDailyReportSecIdAgg
+        :return: 當日券商分點統計表 TaiwanStockTradingDailyReportSecIdAgg
         :rtype pd.DataFrame
         :rtype column securities_trader (str): 券商名稱
         :rtype column securities_trader_id (str): 券商代碼
